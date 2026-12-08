@@ -1,0 +1,45 @@
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{1.5pt}
+\caption{Main comparison on Small City; success: successful/valid runs. Color: significant difference from the proposed method.}\label{tab:ana}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\toprule
+Method & Success & Last 3 s & In-view & In-band & Out of & \multicolumn{2}{c}{Collision} & RMSE & Frame \\
+ & & excl. & ratio & ratio & view [s] & target & env. & [m] & rate [Hz] \\
+\midrule
+\multicolumn{10}{l}{\textit{Held-out set (repeats 3--5, 120 cells)}} \\
+Proposed & 103/118 & 103/118 & 0.895 & 0.544 & 0.63 & 2 & 1 & 0.422 & 12.3 \\
+Untuned baseline & \kotu{91/120} & 92/120 & 0.841 & 0.697 & 0.41 & 7 & 0 & 0.265 & 12.2 \\
+ET 11 m/s & \kotu{45/120} & 47/120 & 0.500 & 0.410 & 4.81 & 1 & 0 & -- & 10.1 \\
+ET 6 m/s & 39/120 & 40/120 & 0.550 & 0.437 & 4.81 & 2 & 0 & -- & 10.0 \\
+ET-GT$^{\dagger}$ & 106/119 & 107/119 & 0.854 & 0.798 & 1.68 & 0 & 0 & -- & -- \\
+ET, 11 m$^{\S}$ & 69/120 & -- & -- & -- & -- & -- & -- & -- & -- \\
+ET-GT, 11 m$^{\dagger\S}$ & 102/118 & -- & -- & -- & -- & -- & -- & -- & -- \\
+Cross-chain$^{\P}$ & 37/120 & -- & -- & -- & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{10}{l}{\textit{All cells (repeats 1--5, 200 cells)$^{\ddagger}$}} \\
+Proposed & 169/197 & 171/197 & 0.892 & 0.537 & 0.63 & 4 & 1 & 0.422 & 12.4 \\
+Untuned baseline & \kotu{149/199} & 153/199 & 0.842 & 0.697 & 0.30 & 11 & 0 & 0.255 & 12.2 \\
+ET 11 m/s & \kotu{72/200} & 74/200 & 0.488 & 0.406 & 4.81 & 1 & 0 & -- & 10.0 \\
+ET 6 m/s & 63/200 & 66/200 & 0.540 & 0.433 & 4.81 & 5 & 0 & -- & 10.0 \\
+ET-GT$^{\dagger}$ & 178/199 & 180/199 & 0.859 & 0.809 & 1.68 & 1 & 0 & -- & -- \\
+\midrule
+\multicolumn{10}{l}{\textit{Repeats 1--2 (80 cells)$^{\ddagger}$}} \\
+Proposed & 66/79 & 68/79 & 0.888 & 0.526 & 0.42 & 2 & 0 & 0.436 & 12.6 \\
+Untuned baseline & 58/79 & 61/79 & 0.844 & 0.697 & 0.21 & 4 & 0 & 0.242 & 12.2 \\
+ET 11 m/s & \kotu{27/80} & 27/80 & 0.470 & 0.400 & 4.82 & 0 & 0 & -- & 10.0 \\
+VP 11 m/s & \kotu{28/80} & 30/80 & 0.568 & 0.438 & 4.41 & 6 & 0 & -- & 9.8 \\
+ET-GT$^{\dagger}$ & 72/80 & 73/80 & 0.868 & 0.825 & 1.68 & 1 & 0 & -- & -- \\
+VP-GT$^{\dagger}$ & \kotu{44/80} & 48/80 & 0.703 & 0.622 & 1.89 & 3 & 0 & -- & -- \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize\raggedright ET: Elastic-Tracker, VP: visPlanner; GT: ground-truth-fed. Other competitors use the proposed method's detector. Last 3 s excl.: a loss in the last 3 s counts as success. In-view/in-band (3--12 m) ratio: mean fraction of planned time; out of view: median of the longest out-of-view interval; RMSE: median 3D estimation error in successful runs. Out-of-view time is censored by the 5 s loss rule for detector-fed competitors; with 0.21 s telemetry steps, medians can coincide across sets. The longest interval is not a start-up transient: for ET-GT it starts within the first 3 s in 1/119 runs (median onset 29.6 s); excluding the first 3 s, its held-out median remains 1.68 s. Only success cells are colored: when the Holm-corrected $p<0.05$ in the exact McNemar test paired with the proposed method, \kotu{red italic} means worse and \iyi{blue bold} better than the proposed method; other columns and untested rows are uncolored. Holm family as in Table~\ref{tab:istatistik}; the ET 6 m/s row was not tested. $^{\dagger}$True target position and velocity are fed to the planner (no detector; 11 m/s). $^{\S}$Desired following distance 11 m (6 m in other ET rows). $^{\P}$The proposed method's estimate is fed to Elastic-Tracker (Section~\ref{sec:rakipler}). $^{\S}$, $^{\P}$: separate pre-registered tests; success only, outside the Holm family, uncolored. $^{\ddagger}$The D4 and D7 cells of repeats 1--2 (16 cells) are the development set used for tuning; the held-out set is the unbiased comparison.\end{minipage}
+\end{table}
+% ev: E0002, E0005, E0008, E0012, E0013, E0015, E0017, E0018, E0028, E0031, E0087, E0090, E0093, E0097, E0098, E0100, E0102, E0103, E0113, E0116, E0172, E0175, E0178, E0182
+% ev: E0183, E0185, E0187, E0188, E0198, E0254, E0257, E0260, E0264, E0265, E0267, E0269, E0270, E0335, E0338, E0341, E0345, E0346, E0348, E0350, E0351, E0361, E0417, E0420
+% ev: E0423, E0427, E0428, E0430, E0432, E0433, E0443, E0446, E0502, E0505, E0508, E0512, E0513, E0515, E0517, E0518, E0528, E0531, E0587, E0590, E0593, E0597, E0598, E0600
+% ev: E0602, E0603, E0613, E0669, E0672, E0675, E0679, E0680, E0682, E0684, E0685, E0750, E0753, E0756, E0760, E0761, E0763, E0765, E0766, E0776, E1215, E1218, E1221, E1225
+% ev: E1226, E1228, E1230, E1231, E1241, E1244, E1260, E1263, E1266, E1270, E1271, E1273, E1275, E1276, E1286, E1289, E1305, E1308, E1311, E1315, E1316, E1318, E1320, E1321
+% ev: E1331, E1347, E1350, E1353, E1357, E1358, E1360, E1362, E1363, E1388, E1391, E1394, E1398, E1399, E1401, E1403, E1404, E1414, E1430, E1433, E1436, E1440, E1441, E1443
+% ev: E1445, E1446, E2274, E2275, E2279, E2342, E2343, E2347, E2410, E2411, E2415, E2478, E2479, E2483, E2546, E2547, E2551, E2614, E2615, E2619, E2818, E2819, E2823, E2886
+% ev: E2887, E2891, E2954, E2955, E2959, E3022, E3023, E3027, E3090, E3091, E3095, E5533, E5534, E5535, E5577, E5709, E5710, E5750, E5751, E5922, E5923

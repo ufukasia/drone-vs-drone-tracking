@@ -1,0 +1,39 @@
+{
+ "d0_px": -1.806,
+ "n": 4117,
+ "p25_p75": [
+  -3.46,
+  0.41
+ ],
+ "dizi_medyan": {
+  "sequence_001": -4.94,
+  "sequence_002": 6.06,
+  "sequence_003": 7.85,
+  "sequence_004": 5.4,
+  "sequence_005": 3.27,
+  "sequence_006": 1.87,
+  "sequence_007": -1.63,
+  "sequence_008": 0.57,
+  "sequence_009": -1.31,
+  "sequence_010": 1.57,
+  "sequence_011": -0.39,
+  "sequence_012": -1.64,
+  "sequence_013": -2.75,
+  "sequence_014": -3.27,
+  "sequence_015": -0.61,
+  "sequence_016": -2.36,
+  "sequence_017": -2.95,
+  "sequence_018": -4.12,
+  "sequence_019": -4.66,
+  "sequence_020": -3.42,
+  "sequence_021": -0.92,
+  "sequence_022": -2.04,
+  "sequence_023": -3.9,
+  "sequence_024": 0.57,
+  "sequence_025": -5.66,
+  "sequence_026": -0.21,
+  "sequence_027": -3.19,
+  "sequence_028": -4.48,
+  "sequence_029": -2.15
+ }
+}

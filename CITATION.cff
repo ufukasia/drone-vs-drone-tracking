@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or the result files, please cite the paper below (under review)."
+title: "drone-vs-drone: code and results for stereo-camera tracking of a maneuvering drone of unknown size"
+type: software
+license: MIT
+authors:
+  - family-names: "ASIL"
+    given-names: "Ufuk"
+    affiliation: "Ostim Technical University"
+preferred-citation:
+  type: article
+  title: "Stereo-Camera Tracking of a Maneuvering Drone of Unknown Size: Online Width Learning for Hybrid Stereo-Mono Ranging with View-Keeping Control"
+  authors:
+    - family-names: "ASIL"
+      given-names: "Ufuk"
+      affiliation: "Ostim Technical University"
+  journal: "Aerospace Science and Technology"
+  status: submitted
+  year: 2026
+  notes: "Under review."

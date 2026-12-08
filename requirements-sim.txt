@@ -1,0 +1,12 @@
+# Closed-loop runs in the simulator (tested with Python 3.9.25, CUDA 12.6). The airsim module comes from
+# Colosseum/PythonClient through PYTHONPATH (set COLOSSEUM_PYTHONCLIENT); see README "Installation".
+msgpack-rpc-python==0.4.1
+tornado==4.5.3
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+matplotlib==3.9.4
+pillow==11.3.0
+pyyaml==6.0.3
+torch==2.7.1
+torchvision==0.22.1
+ultralytics==8.4.216

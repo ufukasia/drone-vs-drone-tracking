@@ -1,0 +1,496 @@
+{
+  "vitrin_meta": {
+    "biz": "yama-y7",
+    "rakip": "et11",
+    "yon": "yuksek",
+    "pencere": 1,
+    "bant": "iqr",
+    "gurultu": 0.007661,
+    "kazanma_orani": 0.9187817258883249,
+    "secim_cumlesi": "Kareler, rakibin kendi IQR içinde kaldığı hucrelar arasından avantaja göre sıralanarak seçildi; önerilen yöntem karşılaştırılabilir hucreların %92'inde et11'ten daha iyi."
+  },
+  "kayitlar": [
+    {
+      "id": "W001",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.0889,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 162,163",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "A",
+        "grup": "D4",
+        "birim": "D4_zikzak_L1_t1",
+        "delta": 0.8973
+      }
+    },
+    {
+      "id": "W002",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.9862,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 162,163",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "A",
+        "grup": "D4",
+        "birim": "D4_zikzak_L1_t1",
+        "delta": 0.8973
+      }
+    },
+    {
+      "id": "W003",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.1903,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 296,297",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "A",
+        "grup": "D7",
+        "birim": "D7_geri_gelme_L2_t3",
+        "delta": 0.7952
+      }
+    },
+    {
+      "id": "W004",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.9855,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 296,297",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "A",
+        "grup": "D7",
+        "birim": "D7_geri_gelme_L2_t3",
+        "delta": 0.7952
+      }
+    },
+    {
+      "id": "W005",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.2265,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 250,251",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "A",
+        "grup": "D6",
+        "birim": "D6_asili_kalkis_L1_t5",
+        "delta": 0.7717999999999999
+      }
+    },
+    {
+      "id": "W006",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.9983,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 250,251",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "A",
+        "grup": "D6",
+        "birim": "D6_asili_kalkis_L1_t5",
+        "delta": 0.7717999999999999
+      }
+    },
+    {
+      "id": "W007",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.2704,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 212,213",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "A",
+        "grup": "D5",
+        "birim": "D5_dikey_L2_t1",
+        "delta": 0.7264
+      }
+    },
+    {
+      "id": "W008",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.9968,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 212,213",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "A",
+        "grup": "D5",
+        "birim": "D5_dikey_L2_t1",
+        "delta": 0.7264
+      }
+    },
+    {
+      "id": "W009",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.7328,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 106,107",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "C",
+        "grup": "D2",
+        "birim": "D2_hiz_patlama_L3_t3",
+        "delta": -0.17200000000000004
+      }
+    },
+    {
+      "id": "W010",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.5608,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 106,107",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "C",
+        "grup": "D2",
+        "birim": "D2_hiz_patlama_L3_t3",
+        "delta": -0.17200000000000004
+      }
+    },
+    {
+      "id": "W011",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.6626,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 312,313",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "C",
+        "grup": "D7",
+        "birim": "D7_geri_gelme_L4_t1",
+        "delta": -0.121
+      }
+    },
+    {
+      "id": "W012",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.5416,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 312,313",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "C",
+        "grup": "D7",
+        "birim": "D7_geri_gelme_L4_t1",
+        "delta": -0.121
+      }
+    },
+    {
+      "id": "W013",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.4544,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 36,37",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "C",
+        "grup": "D10",
+        "birim": "D10_kombine_L4_t3",
+        "delta": -0.07840000000000003
+      }
+    },
+    {
+      "id": "W014",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.376,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 36,37",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "C",
+        "grup": "D10",
+        "birim": "D10_kombine_L4_t3",
+        "delta": -0.07840000000000003
+      }
+    },
+    {
+      "id": "W015",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.9889,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 74,75",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "C",
+        "grup": "D1",
+        "birim": "D1_duz_L4_t2",
+        "delta": -0.013800000000000034
+      }
+    },
+    {
+      "id": "W016",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.9751,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 74,75",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "C",
+        "grup": "D1",
+        "birim": "D1_duz_L4_t2",
+        "delta": -0.013800000000000034
+      }
+    },
+    {
+      "id": "W017",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.026,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 58,59",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "B",
+        "grup": "D1",
+        "birim": "D1_duz_L2_t4",
+        "delta": 0.9732
+      }
+    },
+    {
+      "id": "W018",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.9992,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 58,59",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "B",
+        "grup": "D1",
+        "birim": "D1_duz_L2_t4",
+        "delta": 0.9732
+      }
+    },
+    {
+      "id": "W019",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.0354,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 54,55",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "B",
+        "grup": "D1",
+        "birim": "D1_duz_L2_t2",
+        "delta": 0.964
+      }
+    },
+    {
+      "id": "W020",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.9994,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 54,55",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "B",
+        "grup": "D1",
+        "birim": "D1_duz_L2_t2",
+        "delta": 0.964
+      }
+    },
+    {
+      "id": "W021",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.0357,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 60,61",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "B",
+        "grup": "D1",
+        "birim": "D1_duz_L2_t5",
+        "delta": 0.9635
+      }
+    },
+    {
+      "id": "W022",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.9992,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 60,61",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "B",
+        "grup": "D1",
+        "birim": "D1_duz_L2_t5",
+        "delta": 0.9635
+      }
+    },
+    {
+      "id": "W023",
+      "metrik": "gorus_alani_plan",
+      "yontem": "et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.0303,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 252,253",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "B",
+        "grup": "D6",
+        "birim": "D6_asili_kalkis_L2_t1",
+        "delta": 0.9177
+      }
+    },
+    {
+      "id": "W024",
+      "metrik": "gorus_alani_plan",
+      "yontem": "yama-y7",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.948,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "satir 252,253",
+      "atif": null,
+      "durum": "gecerli",
+      "vitrin": {
+        "kategori": "B",
+        "grup": "D6",
+        "birim": "D6_asili_kalkis_L2_t1",
+        "delta": 0.9177
+      }
+    },
+    {
+      "id": "W025",
+      "metrik": "gorus_alani_plan_kazanma_orani",
+      "yontem": "yama-y7 vs et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.9187817258883249,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "vitrin_sec.py toplu: 197 hucre, gürültü 0.007661",
+      "atif": null,
+      "durum": "gecerli"
+    },
+    {
+      "id": "W026",
+      "metrik": "gorus_alani_plan_medyan_delta",
+      "yontem": "yama-y7 vs et11",
+      "veri_seti": "Small City, 200 hucre (tekrar 1-5)",
+      "deger": 0.4657,
+      "birim": "oran",
+      "kaynak": "yazilim",
+      "kaynak_dosya": "makale_workspace/dron_takip_tr/figures/data/manset_hucre_200.csv",
+      "kaynak_konum": "vitrin_sec.py toplu: 197 hucre, gürültü 0.007661",
+      "atif": null,
+      "durum": "gecerli"
+    }
+  ]
+}

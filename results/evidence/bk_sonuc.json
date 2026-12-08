@@ -1,0 +1,631 @@
+{
+ "uretici": "evidence/scripts/bk_sonuc.py",
+ "sonuc": {
+  "E1": {
+   "yama-y7": {
+    "basari": 103,
+    "gecerli": 118,
+    "baslamayan_ya_da_yok": 2,
+    "mesafe_ort_medyan_m": 11.39,
+    "fps_medyan": 12.27,
+    "basarisizlik": {
+     "gorus_disi": 12,
+     "carpisma": 3
+    },
+    "aile": {
+     "D1": "11/11",
+     "D2": "10/12",
+     "D3": "12/12",
+     "D4": "8/12",
+     "D5": "12/12",
+     "D6": "10/12",
+     "D7": "8/12",
+     "D8": "12/12",
+     "D9": "12/12",
+     "D10": "8/11"
+    },
+    "duzey": {
+     "L1": "29/29",
+     "L2": "29/30",
+     "L3": "21/30",
+     "L4": "24/29"
+    }
+   },
+   "et11": {
+    "basari": 45,
+    "gecerli": 120,
+    "baslamayan_ya_da_yok": 0,
+    "mesafe_ort_medyan_m": 9.29,
+    "fps_medyan": 10.08,
+    "basarisizlik": {
+     "gorus_disi": 70,
+     "carpisma": 1,
+     "uzak": 4
+    },
+    "aile": {
+     "D1": "9/12",
+     "D2": "8/12",
+     "D3": "4/12",
+     "D4": "0/12",
+     "D5": "2/12",
+     "D6": "0/12",
+     "D7": "1/12",
+     "D8": "9/12",
+     "D9": "10/12",
+     "D10": "2/12"
+    },
+    "duzey": {
+     "L1": "16/30",
+     "L2": "9/30",
+     "L3": "12/30",
+     "L4": "8/30"
+    },
+    "kosu": 120,
+    "prediction_no_way_kosu": 7,
+    "acil_durus_kosu": 37,
+    "env_bellek_tasmasi_kosu": 4,
+    "planlayici_oldu_kosu": 1
+   },
+   "et11td11": {
+    "basari": 69,
+    "gecerli": 120,
+    "baslamayan_ya_da_yok": 0,
+    "mesafe_ort_medyan_m": 15.36,
+    "fps_medyan": 10.415,
+    "basarisizlik": {
+     "gorus_disi": 25,
+     "uzak": 26
+    },
+    "aile": {
+     "D1": "6/12",
+     "D2": "6/12",
+     "D3": "9/12",
+     "D4": "7/12",
+     "D5": "9/12",
+     "D6": "3/12",
+     "D7": "6/12",
+     "D8": "8/12",
+     "D9": "8/12",
+     "D10": "7/12"
+    },
+    "duzey": {
+     "L1": "19/30",
+     "L2": "21/30",
+     "L3": "17/30",
+     "L4": "12/30"
+    },
+    "kosu": 120,
+    "prediction_no_way_kosu": 30,
+    "acil_durus_kosu": 84,
+    "env_bellek_tasmasi_kosu": 5,
+    "planlayici_oldu_kosu": 6
+   },
+   "etkahin11": {
+    "basari": 106,
+    "gecerli": 119,
+    "baslamayan_ya_da_yok": 1,
+    "mesafe_ort_medyan_m": 6.41,
+    "fps_medyan": null,
+    "basarisizlik": {
+     "gorus_disi": 1,
+     "uzak": 12
+    },
+    "aile": {
+     "D1": "12/12",
+     "D2": "8/12",
+     "D3": "12/12",
+     "D4": "11/12",
+     "D5": "12/12",
+     "D6": "8/12",
+     "D7": "12/12",
+     "D8": "12/12",
+     "D9": "11/11",
+     "D10": "8/12"
+    },
+    "duzey": {
+     "L1": "29/30",
+     "L2": "29/30",
+     "L3": "26/29",
+     "L4": "22/30"
+    },
+    "kosu": 119,
+    "prediction_no_way_kosu": 6,
+    "acil_durus_kosu": 44,
+    "env_bellek_tasmasi_kosu": 20,
+    "planlayici_oldu_kosu": 11
+   },
+   "etkahin11td11": {
+    "basari": 102,
+    "gecerli": 118,
+    "baslamayan_ya_da_yok": 2,
+    "mesafe_ort_medyan_m": 11.32,
+    "fps_medyan": null,
+    "basarisizlik": {
+     "uzak": 15,
+     "diger": 1
+    },
+    "aile": {
+     "D1": "12/12",
+     "D2": "7/12",
+     "D3": "12/12",
+     "D4": "9/12",
+     "D5": "12/12",
+     "D6": "11/12",
+     "D7": "11/12",
+     "D8": "12/12",
+     "D9": "9/10",
+     "D10": "7/12"
+    },
+    "duzey": {
+     "L1": "28/30",
+     "L2": "25/29",
+     "L3": "27/29",
+     "L4": "22/30"
+    },
+    "kosu": 120,
+    "prediction_no_way_kosu": 6,
+    "acil_durus_kosu": 92,
+    "env_bellek_tasmasi_kosu": 26,
+    "planlayici_oldu_kosu": 11
+   },
+   "yama-y7_x_et11td11": {
+    "n": 118,
+    "a": 103,
+    "b": 68,
+    "yalniz_a": 43,
+    "yalniz_b": 8,
+    "p": 6.867117736675254e-07,
+    "rota": 40,
+    "rota_a_iyi": 24,
+    "rota_b_iyi": 4,
+    "rota_isaret_p": 0.00017999112606048584
+   },
+   "et11td11_x_et11": {
+    "n": 120,
+    "a": 69,
+    "b": 45,
+    "yalniz_a": 43,
+    "yalniz_b": 19,
+    "p": 0.0031560602510210594,
+    "rota": 40,
+    "rota_a_iyi": 24,
+    "rota_b_iyi": 8,
+    "rota_isaret_p": 0.0070003666914999485
+   },
+   "etkahin11td11_x_etkahin11": {
+    "n": 117,
+    "a": 101,
+    "b": 104,
+    "yalniz_a": 6,
+    "yalniz_b": 9,
+    "p": 0.60723876953125,
+    "rota": 40,
+    "rota_a_iyi": 5,
+    "rota_b_iyi": 8,
+    "rota_isaret_p": 0.5810546875
+   },
+   "yama-y7_x_etkahin11td11": {
+    "n": 116,
+    "a": 101,
+    "b": 100,
+    "yalniz_a": 15,
+    "yalniz_b": 14,
+    "p": 1.0,
+    "rota": 40,
+    "rota_a_iyi": 10,
+    "rota_b_iyi": 7,
+    "rota_isaret_p": 0.629058837890625
+   },
+   "BK0_dedektorlu_medyan_uzaklik>=9.5": true,
+   "BK0_yerdogrusu_medyan_uzaklik>=9": true,
+   "BK1_et11td11>=55": true,
+   "BK2_y7>et11td11_p<0.01": true,
+   "BK3_|kahin_td11-td6|<=8": true
+  },
+  "E1b": {
+   "yama-y7": {
+    "basari": 7,
+    "gecerli": 10,
+    "baslamayan_ya_da_yok": 0,
+    "mesafe_ort_medyan_m": 16.62,
+    "fps_medyan": 12.35,
+    "basarisizlik": {
+     "gorus_disi": 2,
+     "uzak": 1
+    },
+    "aile": {
+     "D2": "4/5",
+     "D10": "3/5"
+    },
+    "duzey": {
+     "L1": "0/0",
+     "L2": "0/0",
+     "L3": "0/0",
+     "L4": "7/10"
+    },
+    "kosu": 0,
+    "prediction_no_way_kosu": 0,
+    "acil_durus_kosu": 0,
+    "env_bellek_tasmasi_kosu": 0,
+    "planlayici_oldu_kosu": 0
+   },
+   "et11": {
+    "basari": 4,
+    "gecerli": 10,
+    "baslamayan_ya_da_yok": 0,
+    "mesafe_ort_medyan_m": 16.865,
+    "fps_medyan": 9.96,
+    "basarisizlik": {
+     "gorus_disi": 3,
+     "carpisma": 1,
+     "uzak": 2
+    },
+    "aile": {
+     "D2": "3/5",
+     "D10": "1/5"
+    },
+    "duzey": {
+     "L1": "0/0",
+     "L2": "0/0",
+     "L3": "0/0",
+     "L4": "4/10"
+    },
+    "kosu": 10,
+    "prediction_no_way_kosu": 1,
+    "acil_durus_kosu": 4,
+    "env_bellek_tasmasi_kosu": 1,
+    "planlayici_oldu_kosu": 0
+   },
+   "et11pv16": {
+    "basari": 6,
+    "gecerli": 10,
+    "baslamayan_ya_da_yok": 0,
+    "mesafe_ort_medyan_m": 16.165,
+    "fps_medyan": 10.605,
+    "basarisizlik": {
+     "gorus_disi": 1,
+     "uzak": 3
+    },
+    "aile": {
+     "D2": "3/5",
+     "D10": "3/5"
+    },
+    "duzey": {
+     "L1": "0/0",
+     "L2": "0/0",
+     "L3": "0/0",
+     "L4": "6/10"
+    },
+    "kosu": 10,
+    "prediction_no_way_kosu": 0,
+    "acil_durus_kosu": 4,
+    "env_bellek_tasmasi_kosu": 1,
+    "planlayici_oldu_kosu": 0
+   },
+   "etkahin11": {
+    "basari": 0,
+    "gecerli": 10,
+    "baslamayan_ya_da_yok": 0,
+    "mesafe_ort_medyan_m": 21.35,
+    "fps_medyan": null,
+    "basarisizlik": {
+     "uzak": 10
+    },
+    "aile": {
+     "D2": "0/5",
+     "D10": "0/5"
+    },
+    "duzey": {
+     "L1": "0/0",
+     "L2": "0/0",
+     "L3": "0/0",
+     "L4": "0/10"
+    },
+    "kosu": 10,
+    "prediction_no_way_kosu": 10,
+    "acil_durus_kosu": 10,
+    "env_bellek_tasmasi_kosu": 0,
+    "planlayici_oldu_kosu": 0
+   },
+   "etkahin11pv16": {
+    "basari": 9,
+    "gecerli": 10,
+    "baslamayan_ya_da_yok": 0,
+    "mesafe_ort_medyan_m": 11.595,
+    "fps_medyan": null,
+    "basarisizlik": {
+     "gorus_disi": 1
+    },
+    "aile": {
+     "D2": "5/5",
+     "D10": "4/5"
+    },
+    "duzey": {
+     "L1": "0/0",
+     "L2": "0/0",
+     "L3": "0/0",
+     "L4": "9/10"
+    },
+    "kosu": 10,
+    "prediction_no_way_kosu": 0,
+    "acil_durus_kosu": 3,
+    "env_bellek_tasmasi_kosu": 0,
+    "planlayici_oldu_kosu": 0
+   },
+   "et11pv16_x_et11": {
+    "n": 10,
+    "a": 6,
+    "b": 4,
+    "yalniz_a": 4,
+    "yalniz_b": 2,
+    "p": 0.6875,
+    "rota": 2,
+    "rota_a_iyi": 1,
+    "rota_b_iyi": 0,
+    "rota_isaret_p": 1.0
+   },
+   "etkahin11pv16_x_etkahin11": {
+    "n": 10,
+    "a": 9,
+    "b": 0,
+    "yalniz_a": 9,
+    "yalniz_b": 0,
+    "p": 0.00390625,
+    "rota": 2,
+    "rota_a_iyi": 2,
+    "rota_b_iyi": 0,
+    "rota_isaret_p": 0.5
+   },
+   "yama-y7_x_etkahin11pv16": {
+    "n": 10,
+    "a": 7,
+    "b": 9,
+    "yalniz_a": 0,
+    "yalniz_b": 2,
+    "p": 0.5,
+    "rota": 2,
+    "rota_a_iyi": 0,
+    "rota_b_iyi": 2,
+    "rota_isaret_p": 0.5
+   },
+   "yama-y7_x_et11pv16": {
+    "n": 10,
+    "a": 7,
+    "b": 6,
+    "yalniz_a": 3,
+    "yalniz_b": 2,
+    "p": 1.0,
+    "rota": 2,
+    "rota_a_iyi": 1,
+    "rota_b_iyi": 0,
+    "rota_isaret_p": 1.0
+   },
+   "BK4_kahin_pv16>=5": true,
+   "BK5_dedektorlu_pv16_in_[2,6]": true,
+   "BK6_no_way_azaldi": true
+  },
+  "E2": {
+   "yama-y7": {
+    "basari": 103,
+    "gecerli": 118,
+    "baslamayan_ya_da_yok": 2,
+    "mesafe_ort_medyan_m": 11.39,
+    "fps_medyan": 12.27,
+    "basarisizlik": {
+     "gorus_disi": 12,
+     "carpisma": 3
+    },
+    "aile": {
+     "D1": "11/11",
+     "D2": "10/12",
+     "D3": "12/12",
+     "D4": "8/12",
+     "D5": "12/12",
+     "D6": "10/12",
+     "D7": "8/12",
+     "D8": "12/12",
+     "D9": "12/12",
+     "D10": "8/11"
+    },
+    "duzey": {
+     "L1": "29/29",
+     "L2": "29/30",
+     "L3": "21/30",
+     "L4": "24/29"
+    }
+   },
+   "et11": {
+    "basari": 45,
+    "gecerli": 120,
+    "baslamayan_ya_da_yok": 0,
+    "mesafe_ort_medyan_m": 9.29,
+    "fps_medyan": 10.08,
+    "basarisizlik": {
+     "gorus_disi": 70,
+     "carpisma": 1,
+     "uzak": 4
+    },
+    "aile": {
+     "D1": "9/12",
+     "D2": "8/12",
+     "D3": "4/12",
+     "D4": "0/12",
+     "D5": "2/12",
+     "D6": "0/12",
+     "D7": "1/12",
+     "D8": "9/12",
+     "D9": "10/12",
+     "D10": "2/12"
+    },
+    "duzey": {
+     "L1": "16/30",
+     "L2": "9/30",
+     "L3": "12/30",
+     "L4": "8/30"
+    },
+    "kosu": 120,
+    "prediction_no_way_kosu": 7,
+    "acil_durus_kosu": 37,
+    "env_bellek_tasmasi_kosu": 4,
+    "planlayici_oldu_kosu": 1
+   },
+   "etbizim11": {
+    "basari": 37,
+    "gecerli": 120,
+    "baslamayan_ya_da_yok": 0,
+    "mesafe_ort_medyan_m": 9.19,
+    "fps_medyan": 10.83,
+    "basarisizlik": {
+     "gorus_disi": 45,
+     "uzak": 38
+    },
+    "aile": {
+     "D1": "6/12",
+     "D2": "4/12",
+     "D3": "3/12",
+     "D4": "1/12",
+     "D5": "6/12",
+     "D6": "0/12",
+     "D7": "1/12",
+     "D8": "6/12",
+     "D9": "7/12",
+     "D10": "3/12"
+    },
+    "duzey": {
+     "L1": "8/30",
+     "L2": "7/30",
+     "L3": "14/30",
+     "L4": "8/30"
+    },
+    "kosu": 120,
+    "prediction_no_way_kosu": 38,
+    "acil_durus_kosu": 82,
+    "env_bellek_tasmasi_kosu": 68,
+    "planlayici_oldu_kosu": 33
+   },
+   "etkahin11": {
+    "basari": 106,
+    "gecerli": 119,
+    "baslamayan_ya_da_yok": 1,
+    "mesafe_ort_medyan_m": 6.41,
+    "fps_medyan": null,
+    "basarisizlik": {
+     "gorus_disi": 1,
+     "uzak": 12
+    },
+    "aile": {
+     "D1": "12/12",
+     "D2": "8/12",
+     "D3": "12/12",
+     "D4": "11/12",
+     "D5": "12/12",
+     "D6": "8/12",
+     "D7": "12/12",
+     "D8": "12/12",
+     "D9": "11/11",
+     "D10": "8/12"
+    },
+    "duzey": {
+     "L1": "29/30",
+     "L2": "29/30",
+     "L3": "26/29",
+     "L4": "22/30"
+    },
+    "kosu": 119,
+    "prediction_no_way_kosu": 6,
+    "acil_durus_kosu": 44,
+    "env_bellek_tasmasi_kosu": 20,
+    "planlayici_oldu_kosu": 11
+   },
+   "kesif_planlayici_olmeyen": {
+    "hucre": 87,
+    "etbizim11": {
+     "basari": 37,
+     "gecerli": 87,
+     "baslamayan_ya_da_yok": 0,
+     "mesafe_ort_medyan_m": 7.84,
+     "fps_medyan": 10.83,
+     "basarisizlik": {
+      "gorus_disi": 45,
+      "uzak": 5
+     },
+     "aile": {
+      "D1": "6/10",
+      "D2": "4/9",
+      "D3": "3/10",
+      "D4": "1/8",
+      "D5": "6/8",
+      "D6": "0/4",
+      "D7": "1/9",
+      "D8": "6/11",
+      "D9": "7/8",
+      "D10": "3/10"
+     },
+     "duzey": {
+      "L1": "8/21",
+      "L2": "7/22",
+      "L3": "14/22",
+      "L4": "8/22"
+     }
+    },
+    "y7_x_etbizim11": {
+     "n": 85,
+     "a": 76,
+     "b": 35,
+     "yalniz_a": 43,
+     "yalniz_b": 2,
+     "p": 5.88897819397971e-11,
+     "rota": 37,
+     "rota_a_iyi": 28,
+     "rota_b_iyi": 1,
+     "rota_isaret_p": 1.1175870895385742e-07
+    }
+   },
+   "etbizim11_x_et11": {
+    "n": 120,
+    "a": 37,
+    "b": 45,
+    "yalniz_a": 12,
+    "yalniz_b": 20,
+    "p": 0.21532714972272515,
+    "rota": 40,
+    "rota_a_iyi": 7,
+    "rota_b_iyi": 13,
+    "rota_isaret_p": 0.26317596435546875
+   },
+   "yama-y7_x_etbizim11": {
+    "n": 118,
+    "a": 103,
+    "b": 35,
+    "yalniz_a": 70,
+    "yalniz_b": 2,
+    "p": 1.1134248091657778e-18,
+    "rota": 40,
+    "rota_a_iyi": 34,
+    "rota_b_iyi": 1,
+    "rota_isaret_p": 2.0954757928848267e-09
+   },
+   "etbizim11_x_etkahin11": {
+    "n": 119,
+    "a": 36,
+    "b": 106,
+    "yalniz_a": 0,
+    "yalniz_b": 70,
+    "p": 1.6940658945086007e-21,
+    "rota": 40,
+    "rota_a_iyi": 0,
+    "rota_b_iyi": 34,
+    "rota_isaret_p": 1.1641532182693481e-10
+   },
+   "kopru_bizim": {
+    "kosu": 120,
+    "bizim_yayin_medyan": 381.5,
+    "bizim_eski_toplam": 0
+   },
+   "BK7_etbizim11>=85": false,
+   "BK8_etbizim11>et11_p<1e-6": false,
+   "BK9_|y7-etbizim11|<=15": false,
+   "BK10_fps>=%70_y7": true
+  }
+ }
+}

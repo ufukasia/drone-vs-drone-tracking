@@ -1,0 +1,53 @@
+{
+ "izgara": {
+  "sigma_v": [
+   0.3,
+   1.0,
+   3.0
+  ],
+  "sigma_mu": [
+   0.3,
+   1.0,
+   3.0
+  ],
+  "l0": [
+   0.15,
+   0.2,
+   0.3
+  ]
+ },
+ "secilen": {
+  "sigma_v": 3.0,
+  "sigma_mu": 1.0,
+  "l0": 0.2
+ },
+ "egitim_dizi_medyan_rmse": 0.1686,
+ "val": {
+  "n": 3621,
+  "kapsama": 1.0,
+  "rmse3d_m": 0.2063,
+  "medyan3d_m": 0.141,
+  "dizi_rmse": {
+   "val_sequence_001": 0.2169,
+   "val_sequence_002": 0.2823,
+   "val_sequence_003": 0.1082,
+   "val_sequence_004": 0.1443,
+   "val_sequence_005": 0.1841,
+   "val_sequence_006": 0.1185,
+   "val_sequence_007": 0.2942,
+   "val_sequence_008": 0.1945
+  }
+ },
+ "test": {
+  "n": 1700,
+  "kapsama": 1.0,
+  "rmse3d_m": 0.2996,
+  "medyan3d_m": 0.2559,
+  "dizi_rmse": {
+   "test_sequence_001": 0.2156,
+   "test_sequence_002": 0.3579,
+   "test_sequence_003": 0.1508,
+   "test_sequence_004": 0.385
+  }
+ }
+}

@@ -1,0 +1,32 @@
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Compute budget and small detector: (a) success, (b) component times. Color: significant difference from the proposed method.}\label{tab:butce}
+{\raggedright \textit{(a) Perception frame-rate budget (repeats 1--2, 80 cells); success/valid}\par}\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Budget & Proposed & Untuned & ET & Frame rate & $p$ (untuned) & $p$ (ET) \\
+ & & & & [Hz] & & \\
+\midrule
+Unconstrained & 66/79 & 58/79 & \kotu{27/80} & 12.60 & $0.021$ & $2.2\times10^{-10}$ \\
+8 Hz & 66/79 & \kotu{54/78} & \kotu{19/79} & 7.65 & $0.0074$ & $2.8\times10^{-14}$ \\
+5 Hz & 59/76 & \kotu{48/78} & \kotu{8/80} & 4.79 & $0.013$ & $6.1\times10^{-15}$ \\
+3 Hz & 58/78 & \kotu{45/78} & \kotu{1/80} & 2.88 & $0.0023$ & $2.1\times10^{-16}$ \\
+\midrule
+Small detector$^{\ast}$ & 59/76 & 61/79 & -- & 12.78 & $1.0$ & -- \\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+{\raggedright \textit{(b) Component time breakdown (untuned baseline, 10 runs; median of per-run medians) [ms]}\par}\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Frame period & Image capture & Algorithm frame & Detection & Remainder$^{\S}$ \\
+\midrule
+72.2 & 65.3 & 25.9 & 23.2 & 2.7 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize\raggedright ET: Elastic-Tracker (same detector; only perception is throttled). Frame rate: median measured frame rate of the proposed method. $p$: exact McNemar test paired within the same budget (uncorrected). Only success cells are colored: when the Holm-corrected $p<0.05$ in the exact McNemar test paired with the proposed method, \kotu{red italic} means worse and \iyi{blue bold} better than the proposed method; other columns and untested rows are uncolored. The unconstrained row is corrected with the same Holm family as Table~\ref{tab:ana}; the other rows are corrected over their own seven success tests. $^{\ast}$YOLO26-N, 640 px (unconstrained budget); the compared arm is the untuned baseline with the same detector. $^{\S}$Stereo matching, filtering and control. Repeats 1--2 include the D4/D7 cells on which the settings were chosen.\end{minipage}
+\end{table}
+% ev: E1215, E1218, E1241, E1260, E1263, E1305, E1308, E1471, E1474, E1516, E1519, E1542, E1561, E1564, E1606, E1609, E1632, E1651, E1654, E1693, E1696, E1738, E1741, E1764
+% ev: E1783, E1786, E1825, E1828, E1870, E1873, E1896, E1915, E1918, E2129, E2135, E2231, E2237, E2243, E2249, E2255, E2261, E2267, E2823, E2891, E4126, E4127, E4128, E4129
+% ev: E4130

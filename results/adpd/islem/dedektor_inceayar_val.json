@@ -1,0 +1,12 @@
+{
+ "agirlik": "$DVD_DATA/adpd/islem/ince_ayar_hbb/weights/best.pt",
+ "bolme": "val",
+ "imgsz": 832,
+ "goruntu": 238,
+ "gt": 238,
+ "ap50": 0.9958,
+ "geri_cagirma_conf025": 1.0,
+ "kesinlik_conf025": 1.0,
+ "kutusuz_goruntu_conf025": 0,
+ "medyan_iou": 0.855
+}

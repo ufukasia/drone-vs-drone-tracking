@@ -1,0 +1,136 @@
+<!-- visPlanner (Wang vd., IROS 2021) City Sample / AirSim uyarlamasi. Yazarlarin advanced_param_tracker.xml + run_in_sim_tracker.launch dosyalarinin
+     birlesimi; yazarlarin benzetim dugumleri (poscmd_2_odom, pcl_render, harita uretici) YOK, yerlerine AirSim koprusu (kopru_vis.py).
+     Yazar kaynagindaki tek degisiklik: bezier_predict'te OOQP dogrusal cebir arka ucu MA27 -> yogun LAPACK (ayni QP, ayni cozucu).
+     OLCEK UYARLAMALARI (yazar degeri -> bizim deger; gerekce). Yazar ayari ic mekan/orman olceginde (hedef 1.5 m/s, takip 3 m):
+     - harita cozunurlugu 0.1 -> 0.25 m, harita boyutu 42x40x5 -> rota sinir kutusu + pay (arg), taban -0.01 -> -3 m, sanal tavan 3 m -> kapali:
+       harita SABIT ve dunya merkezli (kayan degil); 220 m'lik rota 0.1 m'de bellege sigmaz. Kopru dunyayi rota merkezine kaydirir.
+     - kamera: 640x480 (sol kameranin orta 640 sutunu; kod 640x480 varsayiyor), f=456.12, cx=320, cy=240
+     - algilama menzili 5 -> 20 m (derinlik suzgeci, isin boyu, yerel guncelleme araligi), planlama ufku 7.5 -> 30 m, arama ufku 7 -> 28 m
+       (Elastic-Tracker uyarlamasindaki camera_range 20 m ile ayni)
+     - hedef gozlem menzili 7 -> 20 m, gozlem acisi 90 -> 79 derece (bizim kameranin yatay gorus acisi)
+     - takip uzakligi: en iyi bant 2.5-3.5 -> 5-7 m, esikler 3-4 -> 6-8 m (bizim takip kodunun istenen uzakligi 6 m; bant ayni oranla olceklendi)
+     - vmax 3 -> arg (11; Elastic-Tracker et11 ile ayni), amax 6 (degismedi)
+     - engel sisirme 0.099 -> 0.5 m, dist0 0.2 -> 0.5, arama payi 0.2 -> 0.5, A* cozunurlugu 0.1 -> 0.25, kontrol noktasi araligi 0.4 -> 1.0 m
+       (AirSim dronu ~1 m; cozunurlukle ayni oranda)
+     - ESDF siniri 70,70,15 hucre (7x7x1.5 m) -> 80,80,32 hucre (20x20x8 m)
+     - hedef gozlem seyreltme freq_donw 15 (100 Hz odometri -> 6.7 Hz) -> 5 (kopru 30 Hz yayinlar -> 6 Hz)
+     Agirliklar (lambda_*), sarsim siniri, yeniden planlama esikleri: DEGISMEDI. -->
+<launch>
+  <arg name="vmax" default="11.0"/>
+  <arg name="map_x" default="300.0"/> <arg name="map_y" default="120.0"/> <arg name="map_z" default="40.0"/>
+  <arg name="gercek" default="false"/>
+  <arg name="hedef_vmax" default="5.0"/> <arg name="hedef_amax" default="5.0"/>   <!-- hedef tahmini siniri; yazar degeri 5, 5 (kaynakta sabitti) -->
+  <arg name="fx" default="456.12"/> <arg name="cx" default="320.0"/> <arg name="cy" default="240.0"/> <arg name="taban" default="-3.0"/>
+  <arg name="cpd" default="1.0"/> <arg name="res" default="0.25"/> <arg name="sis" default="0.5"/> <arg name="amax" default="6.0"/>
+  <arg name="bmin" default="5.0"/> <arg name="bmax" default="7.0"/> <arg name="emin" default="6.0"/> <arg name="emax" default="8.0"/> <arg name="menzil" default="17.5"/>
+  <!-- 06.12: hucre sayilari yazar degerinde (uzunluklar cozunurlukle ayni oranda x2.5): yerel guncelleme 5.5 -> 13.75 m, derinlik 5 -> 12.5 m, ufuk 7.5/7 -> 18.75/17.5 m, ESDF 70,70,15 hucre -->
+  <arg name="yg" default="13.75"/> <arg name="ygz" default="11.25"/> <arg name="dmax" default="12.5"/> <arg name="ufuk" default="18.75"/> <arg name="aufuk" default="17.5"/>
+  <arg name="ex" default="70"/> <arg name="ez" default="15"/>   <!-- false: kahin hedef (yazarlarin benzetim kipi: gorus acisi + menzil + kapanma denetimi); true: dis kestirim (realworld kipi) -->
+  <node pkg="ego_planner" name="drone_0_ego_planner_node" type="ego_planner_node_tracker" output="screen">
+    <remap from="~odom_world" to="/drone_0_visual_slam/odom"/>
+    <remap from="~planning/bspline" to="/drone_0_planning/bspline"/>
+    <remap from="~planning/data_display" to="/drone_0_planning/data_display"/>
+    <remap from="~planning/broadcast_bspline_from_planner" to="/broadcast_bspline"/>
+    <remap from="~planning/broadcast_bspline_to_planner" to="/broadcast_bspline"/>
+    <remap from="~grid_map/odom" to="/drone_0_visual_slam/odom"/>
+    <remap from="~grid_map/cloud" to="/drone_0_pcl_render_node/cloud_yok"/>
+    <remap from="~grid_map/pose" to="/drone_0_pcl_render_node/camera_pose"/>
+    <remap from="~grid_map/depth" to="/drone_0_pcl_render_node/depth"/>
+    <remap from="~waypoint_generator/waypoints" to="/drone_0_waypoint_generator/waypoints"/>
+    <param name="fsm/flight_type" value="1" type="int"/>
+    <param name="fsm/thresh_replan_time" value="0.5" type="double"/>
+    <param name="fsm/thresh_no_replan_meter" value="1.0" type="double"/>
+    <param name="fsm/planning_horizon" value="$(arg ufuk)" type="double"/>
+    <param name="fsm/planning_horizen_time" value="3" type="double"/>
+    <param name="fsm/emergency_time" value="1.0" type="double"/>
+    <param name="fsm/realworld_experiment" value="false"/>
+    <param name="fsm/fail_safe" value="true"/>
+    <param name="fsm/waypoint_num" value="1" type="int"/>
+    <param name="fsm/waypoint0_x" value="0.0" type="double"/> <param name="fsm/waypoint0_y" value="0.0" type="double"/> <param name="fsm/waypoint0_z" value="12.0" type="double"/>
+    <param name="grid_map/resolution" value="$(arg res)"/>
+    <param name="grid_map/map_size_x" value="$(arg map_x)"/> <param name="grid_map/map_size_y" value="$(arg map_y)"/> <param name="grid_map/map_size_z" value="$(arg map_z)"/>
+    <param name="grid_map/local_update_range_x" value="$(arg yg)"/> <param name="grid_map/local_update_range_y" value="$(arg yg)"/> <param name="grid_map/local_update_range_z" value="$(arg ygz)"/>
+    <param name="grid_map/obstacles_inflation" value="$(arg sis)"/>
+    <param name="grid_map/local_map_margin" value="10"/>
+    <param name="grid_map/ground_height" value="$(arg taban)"/>
+    <param name="grid_map/cx" value="$(arg cx)"/> <param name="grid_map/cy" value="$(arg cy)"/> <param name="grid_map/fx" value="$(arg fx)"/> <param name="grid_map/fy" value="$(arg fx)"/>
+    <param name="grid_map/use_depth_filter" value="true"/>
+    <param name="grid_map/depth_filter_tolerance" value="0.15"/>
+    <param name="grid_map/depth_filter_maxdist" value="$(arg dmax)"/>
+    <param name="grid_map/depth_filter_mindist" value="0.2"/>
+    <param name="grid_map/depth_filter_margin" value="2"/>
+    <param name="grid_map/k_depth_scaling_factor" value="1000.0"/>
+    <param name="grid_map/skip_pixel" value="2"/>
+    <param name="grid_map/p_hit" value="0.65"/> <param name="grid_map/p_miss" value="0.35"/> <param name="grid_map/p_min" value="0.12"/>
+    <param name="grid_map/p_max" value="0.90"/> <param name="grid_map/p_occ" value="0.80"/>
+    <param name="grid_map/min_ray_length" value="0.1"/> <param name="grid_map/max_ray_length" value="$(arg yg)"/>
+    <param name="grid_map/virtual_ceil_height" value="-1.0"/>
+    <param name="grid_map/visualization_truncate_height" value="36.0"/>
+    <param name="grid_map/show_occ_time" value="false"/>
+    <param name="grid_map/pose_type" value="1"/>
+    <param name="grid_map/frame_id" value="world"/>
+    <param name="grid_map/esdf_x_bound" value="$(arg ex)"/> <param name="grid_map/esdf_y_bound" value="$(arg ex)"/> <param name="grid_map/esdf_z_bound" value="$(arg ez)"/>
+    <param name="manager/max_vel" value="$(arg vmax)" type="double"/>
+    <param name="manager/max_acc" value="$(arg amax)" type="double"/>
+    <param name="manager/max_jerk" value="4" type="double"/>
+    <param name="manager/control_points_distance" value="$(arg cpd)" type="double"/>
+    <param name="manager/feasibility_tolerance" value="0.05" type="double"/>
+    <param name="manager/planning_horizon" value="$(arg ufuk)" type="double"/>
+    <param name="manager/use_distinctive_trajs" value="true" type="bool"/>
+    <param name="manager/drone_id" value="0"/>
+    <param name="manager/attract_max_dist_threshold" value="$(arg emax)" type="double"/>
+    <param name="manager/attract_min_dist_threshold" value="$(arg emin)" type="double"/>
+    <param name="search/max_tau" value="0.6" type="double"/>
+    <param name="search/init_max_tau" value="0.8" type="double"/>
+    <param name="search/max_vel" value="$(arg vmax)" type="double"/>
+    <param name="search/max_acc" value="$(arg amax)" type="double"/>
+    <param name="search/w_time" value="10.0" type="double"/>
+    <param name="search/horizon" value="$(arg aufuk)" type="double"/>
+    <param name="search/lambda_heu" value="5.0" type="double"/>
+    <param name="search/resolution_astar" value="$(arg res)" type="double"/>
+    <param name="search/time_resolution" value="0.8" type="double"/>
+    <param name="search/margin" value="0.5" type="double"/>
+    <param name="search/allocate_num" value="100000" type="int"/>
+    <param name="search/check_num" value="5" type="int"/>
+    <param name="optimization/lambda_smooth" value="5.0" type="double"/>
+    <param name="optimization/lambda_collision" value="0.5" type="double"/>
+    <param name="optimization/lambda_feasibility" value="0.1" type="double"/>
+    <param name="optimization/lambda_fitness" value="1.0" type="double"/>
+    <param name="optimization/dist0" value="0.5" type="double"/>
+    <param name="optimization/swarm_clearance" value="0.5" type="double"/>
+    <param name="optimization/max_vel" value="$(arg vmax)" type="double"/>
+    <param name="optimization/max_acc" value="$(arg amax)" type="double"/>
+    <param name="optimization/best_attract_max_dist" value="$(arg bmax)" type="double"/>
+    <param name="optimization/best_attract_min_dist" value="$(arg bmin)" type="double"/>
+    <param name="optimization/attract_max_dist_threshold" value="$(arg emax)" type="double"/>
+    <param name="optimization/attract_min_dist_threshold" value="$(arg emin)" type="double"/>
+    <param name="optimization/tracking_lambda_visibility" value="0.01" type="double"/>
+    <param name="optimization/tracking_lambda_smooth" value="100.0" type="double"/>
+    <param name="optimization/tracking_lambda_esdf" value="10.0" type="double"/>
+    <param name="optimization/tracking_lambda_feasibility" value="0.1" type="double"/>
+    <param name="optimization/tracking_lambda_tracking_dist" value="10.0" type="double"/>
+    <param name="optimization/tracking_lambda_smoothness_yaw" value="1.0" type="double"/>
+    <param name="optimization/tracking_lambda_feasibility_yaw" value="1.0" type="double"/>
+    <param name="optimization/tracking_lambda_tracking_yaw_and_pos" value="5.0" type="double"/>
+    <param name="optimization/tracking_lambda_safe_yaw" value="1.0" type="double"/>
+    <param name="bspline/limit_vel" value="$(arg vmax)" type="double"/>
+    <param name="bspline/limit_acc" value="$(arg amax)" type="double"/>
+    <param name="bspline/limit_ratio" value="1.1" type="double"/>
+    <param name="bezier_predict/simulation" value="$(eval not arg('gercek'))" type="bool"/>
+    <remap from="~simulator_target_odom" to="/drone_1_visual_slam/odom"/>
+    <remap from="~realworld_target_odom" to="/hedef_kestirim_odom"/>
+    <param name="bezier_predict/simulation_fov" value="79" type="double"/>
+    <param name="bezier_predict/simulation_fov_max_dist" value="$(arg menzil)" type="double"/>
+    <param name="bezier_predict/simulation_fov_min_dist" value="0.5" type="double"/>
+    <param name="bezier_predict/freq_donw" value="5" type="int"/>
+    <param name="bezier_predict/hedef_vmax" value="$(arg hedef_vmax)" type="double"/> <param name="bezier_predict/hedef_amax" value="$(arg hedef_amax)" type="double"/>
+  </node>
+  <node pkg="ego_planner" name="drone_0_traj_server" type="traj_server" output="screen">
+    <remap from="position_cmd" to="drone_0_planning/pos_cmd"/>
+    <remap from="~planning/bspline" to="drone_0_planning/bspline"/>
+    <remap from="~odom_sim_for_fov" to="drone_0_visual_slam/odom"/>
+    <remap from="~fov_visual" to="drone_0_planning/fov_visual"/>
+    <param name="traj_server/time_forward" value="1.0" type="double"/>
+    <param name="drone_id" value="0"/>
+  </node>
+</launch>

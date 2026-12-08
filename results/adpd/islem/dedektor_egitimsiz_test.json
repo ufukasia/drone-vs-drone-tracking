@@ -1,0 +1,12 @@
+{
+ "agirlik": "drone_detection/cs_yolo26l_p2_hbb/weights/best.pt",
+ "bolme": "test",
+ "imgsz": 832,
+ "goruntu": 241,
+ "gt": 241,
+ "ap50": 0.0,
+ "geri_cagirma_conf025": 0.0,
+ "kesinlik_conf025": 0.0,
+ "kutusuz_goruntu_conf025": 241,
+ "medyan_iou": null
+}

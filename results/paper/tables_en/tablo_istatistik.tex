@@ -1,0 +1,61 @@
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{1.5pt}
+\caption{Paired-cell tests of the proposed method against the competitors (computed post hoc). Color: significant difference from the proposed method ($p_{\mathrm{H}}<0.05$).}\label{tab:istatistik}
+{\raggedright \textit{(a) Success: exact McNemar}\par}\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Proposed $\times$ & $n$ & Success & Only prop. / & $p$ & $p_{\mathrm{H}}$ \\
+ & & (prop.--comp.) & only comp. & & \\
+\midrule
+\multicolumn{6}{l}{\textit{Held-out set (repeats 3--5)}} \\
+ET 11 m/s & 118 & \iyi{103--44} & 62 / 3 & $2.5\times10^{-15}$ & $1.7\times10^{-14}$ \\
+Untuned baseline & 118 & \iyi{103--89} & 17 / 3 & $0.0026$ & $0.0077$ \\
+ET-GT & 117 & 102--104 & 11 / 13 & $0.84$ & $1.0$ \\
+\midrule
+\multicolumn{6}{l}{\textit{All cells (repeats 1--5)}} \\
+ET 11 m/s & 197 & \iyi{169--71} & 103 / 5 & $7.2\times10^{-25}$ & $8.7\times10^{-24}$ \\
+Untuned baseline & 196 & \iyi{168--146} & 26 / 4 & $5.9\times10^{-5}$ & $3.0\times10^{-4}$ \\
+ET-GT & 196 & 168--175 & 16 / 23 & $0.34$ & $0.67$ \\
+VP 11 m/s$^{\ast}$ & 79 & \iyi{66--28} & 39 / 1 & $7.5\times10^{-11}$ & $6.7\times10^{-10}$ \\
+VP-GT$^{\ast}$ & 79 & \iyi{66--43} & 25 / 2 & $5.6\times10^{-6}$ & $3.4\times10^{-5}$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Big City (valid runs)}} \\
+ET 11 m/s & 73 & \iyi{57--24} & 36 / 3 & $3.6\times10^{-8}$ & $2.2\times10^{-7}$ \\
+Untuned baseline & 69 & 54--49 & 10 / 5 & $0.3$ & $0.6$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{1.5pt}
+\addtocounter{table}{-1}\def\theHtable{\arabic{table}-devam}\caption{(continued)}\label{devam:istatistik}
+{\raggedright \textit{(b) Continuous metrics: paired median (proposed / competitor), Wilcoxon signed-rank}\par}\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Proposed $\times$ & In-view ratio & $p_{\mathrm{H}}$ & $r$ & In-band ratio & $p_{\mathrm{H}}$ & $r$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Held-out set (repeats 3--5)}} \\
+ET 11 m/s & \iyi{0.982 / 0.414} & $2.3\times10^{-18}$ & 0.95 & \iyi{0.562 / 0.290} & $1.5\times10^{-4}$ & 0.44 \\
+Untuned baseline & 0.982 / 0.987 & $1.0$ & 0.04 & \kotu{0.562 / 0.857} & $4.5\times10^{-14}$ & $-$0.82 \\
+ET-GT & \iyi{0.981 / 0.904} & $2.3\times10^{-5}$ & 0.49 & \kotu{0.556 / 0.859} & $2.1\times10^{-15}$ & $-$0.87 \\
+\midrule
+\multicolumn{7}{l}{\textit{All cells (repeats 1--5)}} \\
+ET 11 m/s & \iyi{0.983 / 0.375} & $2.1\times10^{-30}$ & 0.96 & \iyi{0.533 / 0.290} & $6.9\times10^{-7}$ & 0.44 \\
+Untuned baseline & 0.982 / 0.987 & $0.72$ & 0.03 & \kotu{0.526 / 0.863} & $1.7\times10^{-24}$ & $-$0.86 \\
+ET-GT & \iyi{0.982 / 0.901} & $5.3\times10^{-7}$ & 0.45 & \kotu{0.526 / 0.870} & $1.6\times10^{-27}$ & $-$0.92 \\
+VP 11 m/s$^{\ast}$ & \iyi{0.983 / 0.532} & $2.5\times10^{-13}$ & 0.99 & \iyi{0.494 / 0.313} & $0.004$ & 0.42 \\
+VP-GT$^{\ast}$ & \iyi{0.983 / 0.805} & $6.1\times10^{-10}$ & 0.85 & \kotu{0.494 / 0.715} & $9.0\times10^{-4}$ & $-$0.48 \\
+\midrule
+\multicolumn{7}{l}{\textit{Big City (valid runs)}} \\
+ET 11 m/s & \iyi{0.977 / 0.329} & $1.2\times10^{-11}$ & 0.96 & \iyi{0.493 / 0.240} & $0.0032$ & 0.44 \\
+Untuned baseline & 0.977 / 0.983 & $0.66$ & 0.06 & \kotu{0.493 / 0.812} & $2.2\times10^{-7}$ & $-$0.76 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize\raggedright \iyi{Blue bold}: proposed significantly better; \kotu{red italic}: proposed significantly worse; each cell is a test paired with the proposed method. $p_{\mathrm{H}}$: Holm-corrected within each set (pairs $\times$ success, in-view ratio, in-band ratio); $r$: rank-biserial effect size. This is an exploratory analysis that was not part of the pre-registration. ET: Elastic-Tracker, VP: visPlanner; GT: ground-truth target (the target position is given directly to the planner). $^{\ast}$visPlanner was run only in repeats 1--2.\end{minipage}
+\end{table}
+% ev: E2274, E2275, E2276, E2277, E2278, E2279, E2286, E2287, E2295, E2296, E2298, E2299, E2307, E2308, E2342, E2343, E2344, E2345, E2346, E2347, E2354, E2355, E2363, E2364
+% ev: E2366, E2367, E2375, E2376, E2410, E2411, E2412, E2413, E2414, E2415, E2422, E2423, E2431, E2432, E2434, E2435, E2443, E2444, E2478, E2479, E2480, E2481, E2482, E2483
+% ev: E2490, E2491, E2499, E2500, E2502, E2503, E2511, E2512, E2546, E2547, E2548, E2549, E2550, E2551, E2558, E2559, E2567, E2568, E2570, E2571, E2579, E2580, E2614, E2615
+% ev: E2616, E2617, E2618, E2619, E2626, E2627, E2635, E2636, E2638, E2639, E2647, E2648, E2682, E2683, E2684, E2685, E2686, E2687, E2694, E2695, E2703, E2704, E2706, E2707
+% ev: E2715, E2716, E2750, E2751, E2752, E2753, E2754, E2755, E2762, E2763, E2771, E2772, E2774, E2775, E2783, E2784, E3158, E3159, E3160, E3161, E3162, E3163, E3170, E3171
+% ev: E3179, E3180, E3182, E3183, E3191, E3192, E3226, E3227, E3228, E3229, E3230, E3231, E3238, E3239, E3247, E3248, E3250, E3251, E3259, E3260

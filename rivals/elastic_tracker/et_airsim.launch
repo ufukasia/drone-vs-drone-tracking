@@ -1,0 +1,69 @@
+<!-- Elastic-Tracker (Ji vd., ICRA 2022) City Sample / AirSim uyarlamasi. Yazar dosyalari DEGISMEDI; bu dosya simulation1.launch +
+     mapping.launch + planning.launch'in birlesimidir. Uyarlamalar (gerekce):
+     - kamera ic/dis parametreleri: left_cam 752x480, f=456.12, govdede (0.4, 0.125, 0) FLU  (bizim stereo kameramizin sol gozu)
+     - camera_range 7 -> 20 m, harita 20x20x5 m / 0.15 m -> 48x48x16 m / 0.25 m: sehir olcegi (cadde 15-36 m, takip 6-12 m)
+     - vmax 3 -> 6 m/s, prediction/vmax 4 -> 6: hedef 5 m/s'ye kadar ucuyor (bizim takip kodu VX_MAX 11)
+     - tracking_dist 2.5 -> 6.0 m: bizim takip kodunun guvenli mesafesi (SAFE_DISTANCE 6); ayni istenen mesafe
+     - hedef kaynagi arg ile: kahin (GT) ya da target_ekf (bizim YOLO kutusu + yazarlarin bilinen-boy EKF'si) -->
+<launch>
+  <arg name="hedef" default="/target_ekf_odom"/>
+  <arg name="vmax" default="6.0"/>
+  <arg name="pred_vmax" default="$(arg vmax)"/>  <!-- §BK E1b: hedef ongoru hiz siniri ayri verilebilir; varsayilan = vmax (eski davranis) -->
+  <arg name="tracking_dist" default="6.0"/>
+  <arg name="ekf" default="false"/>
+  <arg name="hedef_yukseklik" default="0.554"/>
+  <group ns="drone0">
+    <!-- hedef = bizim YOLO kutusu + yazarlarin bilinen-boy EKF'si (target_ekf_node; 0.7 m -> hedef_yukseklik, vmax 4 -> 6 parametreli) -->
+    <node if="$(arg ekf)" pkg="target_ekf" type="target_ekf_node" name="target_ekf_node" output="screen">
+      <param name="cam_width" value="752"/> <param name="cam_height" value="480"/>
+      <param name="cam_fx" value="456.12"/> <param name="cam_fy" value="456.12"/> <param name="cam_cx" value="376.0"/> <param name="cam_cy" value="240.0"/>
+      <rosparam param="cam2body_R">[0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0]</rosparam>
+      <rosparam param="cam2body_p">[0.4, 0.125, 0.0]</rosparam>
+      <param name="pitch_thr" value="37"/> <param name="ekf_rate" value="20"/>
+      <param name="hedef_yukseklik" value="$(arg hedef_yukseklik)"/> <param name="ekf_vmax" value="$(arg vmax)"/>
+      <remap from="~yolo" to="/drone0/yolo_bboxes"/> <remap from="~odom" to="/drone0/odom"/> <remap from="~target_odom" to="/target_ekf_odom"/>
+    </node>
+    <node pkg="nodelet" type="nodelet" name="manager" args="manager" output="screen">
+      <param name="num_worker_threads" value="16"/>
+    </node>
+    <node pkg="nodelet" type="nodelet" name="mapping" args="load mapping/Nodelet manager" output="screen">
+      <param name="camera_rate" value="10.0"/>
+      <param name="camera_range" value="20.0"/>
+      <param name="cam_width" value="752"/> <param name="cam_height" value="480"/>
+      <param name="cam_fx" value="456.12"/> <param name="cam_fy" value="456.12"/>
+      <param name="cam_cx" value="376.0"/> <param name="cam_cy" value="240.0"/>
+      <param name="depth_scaling_factor" value="1000.0"/>
+      <rosparam param="cam2body_R">[0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0]</rosparam>
+      <rosparam param="cam2body_p">[0.4, 0.125, 0.0]</rosparam>
+      <remap from="~odom" to="odom"/> <remap from="~depth" to="depth"/>
+      <remap from="~gridmap" to="gridmap"/> <remap from="~gridmap_inflate" to="gridmap_inflate"/>
+      <param name="down_sample_factor" value="2"/>
+      <param name="depth_filter_tolerance" value="0.15"/> <param name="depth_filter_mindist" value="0.5"/> <param name="depth_filter_margin" value="2"/>
+      <param name="p_min" value="-199"/> <param name="p_max" value=" 220"/> <param name="p_hit" value="  62"/>
+      <param name="p_mis" value="  62"/> <param name="p_occ" value=" 139"/> <param name="p_def" value="-199"/>
+      <param name="resolution" value="0.25"/>
+      <param name="local_x" value="48"/> <param name="local_y" value="48"/> <param name="local_z" value="16"/>
+      <param name="inflate_size" value="2"/>
+      <param name="use_mask" value="true"/>
+      <remap from="~target" to="$(arg hedef)"/>
+    </node>
+    <node pkg="nodelet" type="nodelet" name="planning" args="load planning/Nodelet manager" output="screen">
+      <remap from="~odom" to="odom"/> <remap from="~gridmap_inflate" to="gridmap_inflate"/>
+      <remap from="~heartbeat" to="heartbeat"/> <remap from="~trajectory" to="trajectory"/>
+      <remap from="~replanState" to="replanState"/> <remap from="~target" to="$(arg hedef)"/>
+      <remap from="~triger" to="/triger"/> <remap from="~land_triger" to="/land_triger"/>
+      <param name="plan_hz" value="20"/> <param name="K" value="8"/>
+      <param name="vmax" value="$(arg vmax)"/> <param name="amax" value="6.0"/>
+      <param name="rhoT" value="100.0"/> <param name="rhoP" value="10000.0"/> <param name="rhoV" value="1000.0"/> <param name="rhoA" value="1000.0"/>
+      <param name="rhoTracking" value="1000.0"/> <param name="rhosVisibility" value="10000.0"/>
+      <param name="theta_clearance" value="0.8"/> <param name="clearance_d" value="0.2"/> <param name="tolerance_d" value="0.3"/>
+      <param name="tracking_dist" value="$(arg tracking_dist)"/> <param name="tracking_dur" value="3.0"/> <param name="tracking_dt" value="0.2"/>
+      <param name="debug" value="false"/>
+      <param name="prediction/rho_a" value="1.0"/> <param name="prediction/vmax" value="$(arg pred_vmax)"/>
+    </node>
+    <node pkg="planning" name="traj_server" type="traj_server" output="screen">
+      <remap from="~position_cmd" to="position_cmd"/> <remap from="~trajectory" to="trajectory"/> <remap from="~heartbeat" to="heartbeat"/>
+      <param name="time_forward" value="1.0" type="double"/>
+    </node>
+  </group>
+</launch>

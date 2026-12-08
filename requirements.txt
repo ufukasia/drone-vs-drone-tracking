@@ -1,0 +1,4 @@
+# Reproducing the paper's numbers, tables and figures from results/ (CPU only; tested with Python 3.12)
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.9.2

@@ -1,0 +1,35 @@
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Breakdown by family and level (successful/valid runs).}\label{tab:aile}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Family / level & \multicolumn{4}{c}{Small City, held-out set (repeats 3--5)} & \multicolumn{3}{c}{Big City (valid runs)} \\
+ & Proposed & Untuned & ET 11 & ET-GT$^{\dagger}$ & Proposed & Untuned & ET 11 \\
+\midrule
+D1 straight & 11/11 & 12/12 & 9/12 & 12/12 & 8/8 & 7/8 & 7/8 \\
+D2 speed burst & 10/12 & 11/12 & 8/12 & 8/12 & 5/7 & 6/7 & 5/8 \\
+D3 lateral escape & 12/12 & 12/12 & 4/12 & 12/12 & 3/4 & 3/3 & 2/8 \\
+D4 zigzag & 8/12 & 3/12 & 0/12 & 11/12 & 6/8 & 3/8 & 0/8 \\
+D5 vertical & 12/12 & 12/12 & 2/12 & 12/12 & 8/8 & 8/8 & 1/8 \\
+D6 hover & 10/12 & 10/12 & 0/12 & 8/12 & 4/8 & 5/7 & 0/8 \\
+D7 turn-back & 8/12 & 0/12 & 1/12 & 12/12 & 3/8 & 0/8 & 1/8 \\
+D8 climb & 12/12 & 12/12 & 9/12 & 12/12 & 7/8 & 7/7 & 4/8 \\
+D9 90-deg turn & 12/12 & 12/12 & 10/12 & 11/11 & 6/6 & 6/6 & 6/8 \\
+D10 combined & 8/11 & 7/12 & 2/12 & 8/12 & 7/8 & 5/8 & 1/8 \\
+\midrule
+Level L1 & 29/29 & 27/30 & 16/30 & 29/30 & 18/19 & 17/19 & 8/20 \\
+Level L2 & 29/30 & 24/30 & 9/30 & 29/30 & 18/20 & 16/19 & 7/20 \\
+Level L3 & 21/30 & 21/30 & 12/30 & 26/29 & 11/18 & 10/17 & 5/20 \\
+Level L4 & 24/29 & 19/30 & 8/30 & 22/30 & 10/16 & 7/15 & 7/20 \\
+\midrule
+Total & 103/118 & 91/120 & 45/120 & 106/119 & 57/73 & 50/70 & 27/80 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize\raggedright No test was run at the family level ($n = 3$--12), so the table is uncolored. ET: Elastic-Tracker 11 m/s. $^{\dagger}$ET-GT: Elastic-Tracker (ground-truth target); the target's ground-truth position is given directly to the planner. On Big City, non-starting runs are not in the denominator; the D4 route is shortened on Big City.\end{minipage}
+\end{table}
+% ev: E0002, E0005, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0087, E0090, E0117, E0118, E0119, E0120, E0121, E0122
+% ev: E0123, E0124, E0125, E0126, E0127, E0128, E0129, E0130, E0172, E0175, E0199, E0200, E0201, E0202, E0203, E0204, E0205, E0206, E0207, E0208, E0209, E0210, E0211, E0212
+% ev: E0254, E0257, E0280, E0281, E0282, E0283, E0284, E0285, E0286, E0287, E0288, E0289, E0290, E0291, E0292, E0293, E4133, E4136, E4163, E4164, E4165, E4166, E4167, E4168
+% ev: E4169, E4170, E4171, E4172, E4173, E4174, E4175, E4176, E4193, E4196, E4223, E4224, E4225, E4226, E4227, E4228, E4229, E4230, E4231, E4232, E4233, E4234, E4235, E4236
+% ev: E4253, E4256, E4280, E4281, E4282, E4283, E4284, E4285, E4286, E4287, E4288, E4289, E4290, E4291, E4292, E4293

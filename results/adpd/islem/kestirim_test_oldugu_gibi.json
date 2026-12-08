@@ -1,0 +1,510 @@
+{
+ "bolme": "test",
+ "d0_px": 0.0,
+ "f_px": 1562.5207347825117,
+ "taban_m": 0.06046005533054539,
+ "W_egitim_m": 0.1818,
+ "W_egitim_n": 1025,
+ "W_egitim_p25_p75": [
+  0.1731,
+  0.192
+ ],
+ "toplam": {
+  "stereo_ham": {
+   "n": 1662,
+   "kapsama": 0.9776,
+   "rmse3d_m": 0.3199,
+   "medyan3d_m": 0.2623,
+   "eksen_rmse_xyz_m": [
+    0.0492,
+    0.0239,
+    0.3152
+   ],
+   "yanlilik_xyz_m": [
+    -0.0112,
+    0.0136,
+    0.2148
+   ],
+   "menzil_hata_yuzde_medyan": 11.64,
+   "menzil_hata_yuzde_p95": 18.9
+  },
+  "mono_ham": {
+   "n": 1700,
+   "kapsama": 1.0,
+   "rmse3d_m": 0.1177,
+   "medyan3d_m": 0.076,
+   "eksen_rmse_xyz_m": [
+    0.0244,
+    0.0165,
+    0.114
+   ],
+   "yanlilik_xyz_m": [
+    -0.0088,
+    0.0131,
+    0.0105
+   ],
+   "menzil_hata_yuzde_medyan": 2.75,
+   "menzil_hata_yuzde_p95": 8.91
+  },
+  "stereo_suzgec": {
+   "n": 1662,
+   "kapsama": 0.9776,
+   "rmse3d_m": 0.3205,
+   "medyan3d_m": 0.2614,
+   "eksen_rmse_xyz_m": [
+    0.3157,
+    0.0497,
+    0.0242
+   ],
+   "yanlilik_xyz_m": [
+    0.2149,
+    -0.0112,
+    0.0134
+   ],
+   "menzil_hata_yuzde_medyan": 9.74,
+   "menzil_hata_yuzde_p95": 16.69
+  },
+  "mono_suzgec": {
+   "n": 1700,
+   "kapsama": 1.0,
+   "rmse3d_m": 0.1314,
+   "medyan3d_m": 0.0762,
+   "eksen_rmse_xyz_m": [
+    0.1275,
+    0.0234,
+    0.0213
+   ],
+   "yanlilik_xyz_m": [
+    0.0146,
+    -0.0092,
+    0.0132
+   ],
+   "menzil_hata_yuzde_medyan": 2.46,
+   "menzil_hata_yuzde_p95": 7.81
+  },
+  "melez_suzgec": {
+   "n": 1700,
+   "kapsama": 1.0,
+   "rmse3d_m": 0.3196,
+   "medyan3d_m": 0.2634,
+   "eksen_rmse_xyz_m": [
+    0.3148,
+    0.0499,
+    0.0242
+   ],
+   "yanlilik_xyz_m": [
+    0.211,
+    -0.0123,
+    0.0137
+   ],
+   "menzil_hata_yuzde_medyan": 9.84,
+   "menzil_hata_yuzde_p95": 16.59
+  }
+ },
+ "dizi": {
+  "test_sequence_001": {
+   "kare": 429,
+   "W0_stereodan": 0.2005,
+   "stereo_ham": {
+    "n": 426,
+    "kapsama": 0.993,
+    "rmse3d_m": 0.4119,
+    "medyan3d_m": 0.3949,
+    "eksen_rmse_xyz_m": [
+     0.0629,
+     0.0266,
+     0.4062
+    ],
+    "yanlilik_xyz_m": [
+     -0.0216,
+     0.0108,
+     0.3915
+    ],
+    "menzil_hata_yuzde_medyan": 15.35,
+    "menzil_hata_yuzde_p95": 19.45
+   },
+   "mono_ham": {
+    "n": 429,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.1044,
+    "medyan3d_m": 0.0709,
+    "eksen_rmse_xyz_m": [
+     0.0168,
+     0.0174,
+     0.1015
+    ],
+    "yanlilik_xyz_m": [
+     -0.0081,
+     0.014,
+     0.0088
+    ],
+    "menzil_hata_yuzde_medyan": 2.71,
+    "menzil_hata_yuzde_p95": 7.92
+   },
+   "stereo_suzgec": {
+    "n": 426,
+    "kapsama": 0.993,
+    "rmse3d_m": 0.4129,
+    "medyan3d_m": 0.3954,
+    "eksen_rmse_xyz_m": [
+     0.4071,
+     0.0639,
+     0.0268
+    ],
+    "yanlilik_xyz_m": [
+     0.3918,
+     -0.0216,
+     0.0106
+    ],
+    "menzil_hata_yuzde_medyan": 13.38,
+    "menzil_hata_yuzde_p95": 17.26,
+    "sayac": {}
+   },
+   "mono_suzgec": {
+    "n": 429,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.1234,
+    "medyan3d_m": 0.0671,
+    "eksen_rmse_xyz_m": [
+     0.1198,
+     0.0163,
+     0.0246
+    ],
+    "yanlilik_xyz_m": [
+     0.0147,
+     -0.0084,
+     0.0152
+    ],
+    "menzil_hata_yuzde_medyan": 2.28,
+    "menzil_hata_yuzde_p95": 6.87,
+    "sayac": {
+     "nis_gate_rejected_mono": 2
+    }
+   },
+   "melez_suzgec": {
+    "n": 429,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.4126,
+    "medyan3d_m": 0.3942,
+    "eksen_rmse_xyz_m": [
+     0.4069,
+     0.0626,
+     0.027
+    ],
+    "yanlilik_xyz_m": [
+     0.3926,
+     -0.0216,
+     0.0111
+    ],
+    "menzil_hata_yuzde_medyan": 13.44,
+    "menzil_hata_yuzde_p95": 16.99,
+    "sayac": {
+     "nis_gate_rejected_mono": 3
+    }
+   }
+  },
+  "test_sequence_002": {
+   "kare": 175,
+   "W0_stereodan": 0.1559,
+   "stereo_ham": {
+    "n": 168,
+    "kapsama": 0.96,
+    "rmse3d_m": 0.2833,
+    "medyan3d_m": 0.2671,
+    "eksen_rmse_xyz_m": [
+     0.0644,
+     0.03,
+     0.2742
+    ],
+    "yanlilik_xyz_m": [
+     0.032,
+     0.0275,
+     -0.2683
+    ],
+    "menzil_hata_yuzde_medyan": 11.22,
+    "menzil_hata_yuzde_p95": 13.8
+   },
+   "mono_ham": {
+    "n": 175,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.1742,
+    "medyan3d_m": 0.0697,
+    "eksen_rmse_xyz_m": [
+     0.0508,
+     0.0269,
+     0.1645
+    ],
+    "yanlilik_xyz_m": [
+     0.0034,
+     0.024,
+     -0.0425
+    ],
+    "menzil_hata_yuzde_medyan": 2.51,
+    "menzil_hata_yuzde_p95": 16.48
+   },
+   "stereo_suzgec": {
+    "n": 168,
+    "kapsama": 0.96,
+    "rmse3d_m": 0.2814,
+    "medyan3d_m": 0.2672,
+    "eksen_rmse_xyz_m": [
+     0.2732,
+     0.0607,
+     0.0292
+    ],
+    "yanlilik_xyz_m": [
+     -0.2686,
+     0.0315,
+     0.0274
+    ],
+    "menzil_hata_yuzde_medyan": 9.59,
+    "menzil_hata_yuzde_p95": 11.66,
+    "sayac": {}
+   },
+   "mono_suzgec": {
+    "n": 175,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.1773,
+    "medyan3d_m": 0.0701,
+    "eksen_rmse_xyz_m": [
+     0.1687,
+     0.0471,
+     0.0275
+    ],
+    "yanlilik_xyz_m": [
+     -0.044,
+     0.0031,
+     0.0239
+    ],
+    "menzil_hata_yuzde_medyan": 2.3,
+    "menzil_hata_yuzde_p95": 14.82,
+    "sayac": {}
+   },
+   "melez_suzgec": {
+    "n": 175,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.2964,
+    "medyan3d_m": 0.2769,
+    "eksen_rmse_xyz_m": [
+     0.2869,
+     0.0686,
+     0.0296
+    ],
+    "yanlilik_xyz_m": [
+     -0.2801,
+     0.0247,
+     0.0278
+    ],
+    "menzil_hata_yuzde_medyan": 9.84,
+    "menzil_hata_yuzde_p95": 13.27,
+    "sayac": {
+     "nis_gate_rejected_stereo": 2
+    }
+   }
+  },
+  "test_sequence_003": {
+   "kare": 416,
+   "W0_stereodan": 0.2,
+   "stereo_ham": {
+    "n": 410,
+    "kapsama": 0.9856,
+    "rmse3d_m": 0.4265,
+    "medyan3d_m": 0.3802,
+    "eksen_rmse_xyz_m": [
+     0.058,
+     0.0294,
+     0.4215
+    ],
+    "yanlilik_xyz_m": [
+     -0.0225,
+     0.0132,
+     0.4005
+    ],
+    "menzil_hata_yuzde_medyan": 14.96,
+    "menzil_hata_yuzde_p95": 19.75
+   },
+   "mono_ham": {
+    "n": 416,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.1005,
+    "medyan3d_m": 0.0674,
+    "eksen_rmse_xyz_m": [
+     0.0212,
+     0.0136,
+     0.0973
+    ],
+    "yanlilik_xyz_m": [
+     -0.0121,
+     0.0109,
+     0.0046
+    ],
+    "menzil_hata_yuzde_medyan": 2.34,
+    "menzil_hata_yuzde_p95": 9.21
+   },
+   "stereo_suzgec": {
+    "n": 410,
+    "kapsama": 0.9856,
+    "rmse3d_m": 0.4278,
+    "medyan3d_m": 0.3801,
+    "eksen_rmse_xyz_m": [
+     0.4225,
+     0.0597,
+     0.0303
+    ],
+    "yanlilik_xyz_m": [
+     0.4009,
+     -0.0224,
+     0.0131
+    ],
+    "menzil_hata_yuzde_medyan": 12.91,
+    "menzil_hata_yuzde_p95": 17.6,
+    "sayac": {}
+   },
+   "mono_suzgec": {
+    "n": 416,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.1009,
+    "medyan3d_m": 0.065,
+    "eksen_rmse_xyz_m": [
+     0.0978,
+     0.0207,
+     0.0138
+    ],
+    "yanlilik_xyz_m": [
+     0.0056,
+     -0.0122,
+     0.0109
+    ],
+    "menzil_hata_yuzde_medyan": 1.98,
+    "menzil_hata_yuzde_p95": 8.2,
+    "sayac": {}
+   },
+   "melez_suzgec": {
+    "n": 416,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.4257,
+    "medyan3d_m": 0.3821,
+    "eksen_rmse_xyz_m": [
+     0.4206,
+     0.0585,
+     0.03
+    ],
+    "yanlilik_xyz_m": [
+     0.4005,
+     -0.0225,
+     0.0133
+    ],
+    "menzil_hata_yuzde_medyan": 12.99,
+    "menzil_hata_yuzde_p95": 17.23,
+    "sayac": {
+     "nis_gate_rejected_mono": 1
+    }
+   }
+  },
+  "test_sequence_004": {
+   "kare": 680,
+   "W0_stereodan": 0.1826,
+   "stereo_ham": {
+    "n": 658,
+    "kapsama": 0.9676,
+    "rmse3d_m": 0.1217,
+    "medyan3d_m": 0.1045,
+    "eksen_rmse_xyz_m": [
+     0.0199,
+     0.0146,
+     0.1192
+    ],
+    "yanlilik_xyz_m": [
+     -0.0085,
+     0.012,
+     0.1081
+    ],
+    "menzil_hata_yuzde_medyan": 3.9,
+    "menzil_hata_yuzde_p95": 6.48
+   },
+   "mono_ham": {
+    "n": 680,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.1175,
+    "medyan3d_m": 0.0871,
+    "eksen_rmse_xyz_m": [
+     0.0191,
+     0.0138,
+     0.1151
+    ],
+    "yanlilik_xyz_m": [
+     -0.0105,
+     0.0111,
+     0.0289
+    ],
+    "menzil_hata_yuzde_medyan": 3.24,
+    "menzil_hata_yuzde_p95": 7.68
+   },
+   "stereo_suzgec": {
+    "n": 658,
+    "kapsama": 0.9676,
+    "rmse3d_m": 0.1219,
+    "medyan3d_m": 0.1035,
+    "eksen_rmse_xyz_m": [
+     0.1191,
+     0.021,
+     0.015
+    ],
+    "yanlilik_xyz_m": [
+     0.1079,
+     -0.0084,
+     0.0119
+    ],
+    "menzil_hata_yuzde_medyan": 3.35,
+    "menzil_hata_yuzde_p95": 5.71,
+    "sayac": {
+     "nis_gate_rejected_stereo": 1
+    }
+   },
+   "mono_suzgec": {
+    "n": 680,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.1387,
+    "medyan3d_m": 0.0908,
+    "eksen_rmse_xyz_m": [
+     0.1357,
+     0.0192,
+     0.0209
+    ],
+    "yanlilik_xyz_m": [
+     0.035,
+     -0.0111,
+     0.0105
+    ],
+    "menzil_hata_yuzde_medyan": 2.86,
+    "menzil_hata_yuzde_p95": 6.97,
+    "sayac": {
+     "nis_gate_rejected_mono": 6
+    }
+   },
+   "melez_suzgec": {
+    "n": 680,
+    "kapsama": 1.0,
+    "rmse3d_m": 0.1203,
+    "medyan3d_m": 0.1038,
+    "eksen_rmse_xyz_m": [
+     0.1175,
+     0.021,
+     0.0154
+    ],
+    "yanlilik_xyz_m": [
+     0.107,
+     -0.0096,
+     0.0121
+    ],
+    "menzil_hata_yuzde_medyan": 3.36,
+    "menzil_hata_yuzde_p95": 5.66,
+    "sayac": {
+     "nis_gate_rejected_mono": 5,
+     "nis_gate_forced_mono": 1,
+     "nis_gate_rejected_stereo": 1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,222 @@
+diff --git a/src/planner/bezier_predict/CMakeLists.txt b/src/planner/bezier_predict/CMakeLists.txt
+index 8b8dc3b..35cb94f 100644
+--- a/src/planner/bezier_predict/CMakeLists.txt
++++ b/src/planner/bezier_predict/CMakeLists.txt
+@@ -29,12 +29,13 @@ catkin_package(
+ 
+ include_directories( 
+     SYSTEM 
+-    include 
++    include /ooqp/include 
+     ${catkin_INCLUDE_DIRS}
+     ${Eigen3_INCLUDE_DIRS} 
+     ${PCL_INCLUDE_DIRS}
+ )
+ 
++link_directories(/ooqp/lib)
+ add_library( bezier_predict STATIC
+     src/bezier_predict.cpp 
+     src/predictor.cpp 
+@@ -42,8 +43,5 @@ add_library( bezier_predict STATIC
+ 
+ target_link_libraries( bezier_predict
+     ${catkin_LIBRARIES} 
+-    ooqpgensparse
+-    ooqpsparse 
+-    ooqpgondzio 
+-    ooqpbase blas ma27 gfortran f2c  
++    ooqpgendense ooqpdense ooqpgondzio ooqpbase lapack blas gfortran
+     )  
+diff --git a/src/planner/bezier_predict/include/bezier_predict/bezier_predict.h b/src/planner/bezier_predict/include/bezier_predict/bezier_predict.h
+index 0ad54d1..483bdf5 100644
+--- a/src/planner/bezier_predict/include/bezier_predict/bezier_predict.h
++++ b/src/planner/bezier_predict/include/bezier_predict/bezier_predict.h
+@@ -7,7 +7,8 @@
+ #include <ooqp/QpGenVars.h>
+ #include <ooqp/QpGenResiduals.h>
+ #include <ooqp/GondzioSolver.h>
+-#include <ooqp/QpGenSparseMa27.h>
++#include <ooqp/QpGenDense.h>
++#include <vector>
+ 
+ 
+ #define _MAX_SEG 30         //时间总分段
+diff --git a/src/planner/bezier_predict/include/bezier_predict/predictor.h b/src/planner/bezier_predict/include/bezier_predict/predictor.h
+index 60a3a8e..b1d0faa 100644
+--- a/src/planner/bezier_predict/include/bezier_predict/predictor.h
++++ b/src/planner/bezier_predict/include/bezier_predict/predictor.h
+@@ -41,6 +41,7 @@ namespace ego_planner
+     size_t list_max_size_;
+     int count_;
+     int freq_donw_;
++    double hedef_vmax_ = 5.0, hedef_amax_ = 5.0;
+     Bezierpredict bezierpredict_;
+     PlanningVisualization::Ptr visualization_;
+     ros::Time start_time_;
+diff --git a/src/planner/bezier_predict/src/bezier_predict.cpp b/src/planner/bezier_predict/src/bezier_predict.cpp
+index d4b7ada..44bab08 100644
+--- a/src/planner/bezier_predict/src/bezier_predict.cpp
++++ b/src/planner/bezier_predict/src/bezier_predict.cpp
+@@ -47,6 +47,9 @@ int Bezierpredict::TrackingGeneration(
+         const double max_acc,
+         vector<Eigen::Vector4d> predict_list_complete){
+     ros::Time time_1 = ros::Time::now();
++    // UYARLAMA (06.12.2026): kaynak her zaman _MAX_SEG (30) gozlem okuyordu; gercek dunya geri cagrisi 15 gozlemle cagirdiginda dizi tasiyordu
++    // (tahmin sifir / eksenleri karisik). Eldeki gozlem sayisi kadar okunur (en cok _MAX_SEG).
++    const int N_SEG = std::min((int)predict_list_complete.size(), (int)_MAX_SEG);
+     //目前只需要一段，将segs置为1，今后可能需要修改
+     segs = 1;
+     vector<double>  time_intervals;
+@@ -59,7 +62,7 @@ int Bezierpredict::TrackingGeneration(
+     vector<double> history_weight_list; 
+     history_time_total = 0;
+     int init_flag = 0;
+-    for(int i = 0; i < _MAX_SEG; i++){
++    for(int i = 0; i < N_SEG; i++){
+         predict_list.push_back(predict_list_complete[i].head(3));
+         if(!init_flag){
+             history_time_init = predict_list_complete[i][3];
+@@ -70,8 +73,8 @@ int Bezierpredict::TrackingGeneration(
+         //ROS_INFO_STREAM("pre_time: " << predict_list_time[i]);
+     }
+     //ROS_INFO_STREAM("tanh weight: " );
+-    for(int i = 0; i < _MAX_SEG; i++){
+-        double tanh_input = predict_list_time[_MAX_SEG - 1] - predict_list_time[i];
++    for(int i = 0; i < N_SEG; i++){
++        double tanh_input = predict_list_time[N_SEG - 1] - predict_list_time[i];
+         if(!tanh_input){
+             history_weight_list.push_back(1);
+         }
+@@ -89,7 +92,7 @@ int Bezierpredict::TrackingGeneration(
+     }
+     
+     //取得第一个end_p
+-    Vector3d end_p = predict_list[_MAX_SEG - 1];
++    Vector3d end_p = predict_list[N_SEG - 1];
+     //掉帧太多，不加约束
+     int constrain_flag = 0;
+     // double time_diff = (ros::Time::now().toSec() - history_time_init)- predict_list_time[_MAX_SEG-1];
+@@ -247,7 +250,7 @@ int Bezierpredict::TrackingGeneration(
+     for(int i= 0;i<segs;i++){
+         if(i>=1)
+             t_base  += time_intervals[i-1]; 
+-        for(double j = 0;j<_MAX_SEG;j+=1){
++        for(double j = 0;j<N_SEG;j+=1){
+             Ct.block(0,i*3*(traj_order+1),1,3*(traj_order+1)) 
+                 += getCt(predict_list_time[j], predict_list[j]) * history_weight_list[j];
+             distance_Q.block(all_vars_number*i,all_vars_number*i,all_vars_number,all_vars_number)
+@@ -264,7 +267,7 @@ int Bezierpredict::TrackingGeneration(
+     for(int i = 0; i < nx; i++)//一次项
+         c[i] = Ct(0,i);
+     
+-    _Q = 2 * (Lambda_ACC * _MAX_SEG * _Q  + distance_Q);
++    _Q = 2 * (Lambda_ACC * N_SEG * _Q  + distance_Q);
+     //ROS_INFO_STREAM("asdf" << _Q);
+ 
+     MatrixXd M_QM;
+@@ -302,54 +305,24 @@ int Bezierpredict::TrackingGeneration(
+     // 下面开始OOQP库的求解
+     //my=0;
+     //nnzA=0;
+-    QpGenSparseMa27 * qp;
++    // UYARLAMA (05.12.2026, karsilastirma calismasi): MA27 (HSL, lisans formu ister) yerine OOQP'nin kendi yogun (LAPACK) formulasyonu.
++    // Ayni QP, ayni Gondzio ic nokta cozucusu; yalniz dogrusal cebir arka ucu degisir. Ozgun dosya: bezier_predict.cpp.ozgun
++    QpGenDense * qp;
+     QpGenData * prob;
+     QpGenVars      * vars;
+     QpGenResiduals * resid;
+     GondzioSolver  * s;
+-    if(constrain_flag){
+-            //等式约束部分(无等式约束)
+-        int my = 0;               // 线性等式约束的个数
+-        double *b = 0;            // 线性等式约束的右侧向量b
+-        int nnzA = 0;             // nonze-ros总数
+-        int *irowA = 0;           // 等式约束中的A
+-        int *jcolA = 0;
+-        double *dA = 0;
+-
+-        int nn_idx  = 0;
+-        int row_idx = 0;
+-        qp 
+-        = new QpGenSparseMa27( nx, my, mz, nnzQ, nnzA, nnzC );
+-        //cout<<"irowQ: "<<irowQ[nnzQ-1]<<"jcolQ: "<<jcolQ[nnzQ-1];
+-        //cout<<"nx: "<<nx<<" my: "<<my<<" mz: "<<mz<<" nnzQ: "<<nnzQ<<" nnzA: "<<nnzA<<" nnzC: "<<nnzC<<" size: "<<M_QM.cols()<<" "<<M_QM.rows();
+-        prob = (QpGenData * ) qp->copyDataFromSparseTriple(
+-            c,      irowQ,  nnzQ,   jcolQ,  dQ,
+-            xlow,   ixlow,  xupp,   ixupp,
+-            irowA,  nnzA,   jcolA,  dA,     b,
+-            irowC,  nnzC,   jcolC,  dC,
+-            clow,   iclow,  cupp,   icupp );
+-
+-        vars  = (QpGenVars *) qp->makeVariables( prob );
+-        resid = (QpGenResiduals *) qp->makeResiduals( prob );
+-        s     = new GondzioSolver( qp, prob );
+-    }
+-    else{
+-        qp 
+-        = new QpGenSparseMa27( nx, my, mz, nnzQ, nnzA, nnzC );
+-        //cout<<"irowQ: "<<irowQ[nnzQ-1]<<"jcolQ: "<<jcolQ[nnzQ-1];
+-        //cout<<"nx: "<<nx<<" my: "<<my<<" mz: "<<mz<<" nnzQ: "<<nnzQ<<" nnzA: "<<nnzA<<" nnzC: "<<nnzC<<" size: "<<M_QM.cols()<<" "<<M_QM.rows();
+-        prob = (QpGenData * ) qp->copyDataFromSparseTriple(
+-            c,      irowQ,  nnzQ,   jcolQ,  dQ,
+-            xlow,   ixlow,  xupp,   ixupp,
+-            irowA,  nnzA,   jcolA,  dA,     b,
+-            irowC,  nnzC,   jcolC,  dC,
+-            clow,   iclow,  cupp,   icupp );
+-
+-        vars  = (QpGenVars *) qp->makeVariables( prob );
+-        resid = (QpGenResiduals *) qp->makeResiduals( prob );
+-        s     = new GondzioSolver( qp, prob );
+-    }
+-    
++    int my_k = constrain_flag ? 0 : my;
++    std::vector<double> Qd((size_t)nx * nx, 0.0), Ad((size_t)(my_k > 0 ? my_k : 1) * nx, 0.0), Cd((size_t)mz * nx, 0.0);
++    for (int k = 0; k < nnzQ; k++) { Qd[(size_t)irowQ[k] * nx + jcolQ[k]] += dQ[k]; if (irowQ[k] != jcolQ[k]) Qd[(size_t)jcolQ[k] * nx + irowQ[k]] += dQ[k]; }
++    if (my_k > 0) for (int k = 0; k < nnzA; k++) Ad[(size_t)irowA[k] * nx + jcolA[k]] += dA[k];
++    for (int k = 0; k < nnzC; k++) Cd[(size_t)irowC[k] * nx + jcolC[k]] += dC[k];
++    qp = new QpGenDense( nx, my_k, mz );
++    prob = (QpGenData * ) qp->makeData( c, Qd.data(), xlow, ixlow, xupp, ixupp, Ad.data(), b, Cd.data(), clow, iclow, cupp, icupp );
++    vars  = (QpGenVars *) qp->makeVariables( prob );
++    resid = (QpGenResiduals *) qp->makeResiduals( prob );
++    s     = new GondzioSolver( qp, prob );
++
+     // Turn Off/On the print of the solving process
+     //s->monitorSelf();
+     int ierr = s->solve(prob, vars, resid);
+diff --git a/src/planner/bezier_predict/src/predictor.cpp b/src/planner/bezier_predict/src/predictor.cpp
+index 5701dca..4d2825f 100644
+--- a/src/planner/bezier_predict/src/predictor.cpp
++++ b/src/planner/bezier_predict/src/predictor.cpp
+@@ -28,6 +28,9 @@ namespace ego_planner
+     nh.param("bezier_predict/simulation_fov_max_dist", max_dis_, -1.0);
+     nh.param("bezier_predict/simulation_fov_min_dist", min_dis_, -1.0);
+     nh.param("bezier_predict/freq_donw", freq_donw_, -1);
++    // UYARLAMA (05.12.2026): hedef hiz/ivme siniri kaynakta sabit 5, 5 idi; parametre yapildi (varsayilan = yazar degeri)
++    nh.param("bezier_predict/hedef_vmax", hedef_vmax_, 5.0);
++    nh.param("bezier_predict/hedef_amax", hedef_amax_, 5.0);
+ 
+     if(simulation_flag)
+       target_odom_sub_ = nh.subscribe("simulator_target_odom", 1, &Predictor::SimulatorTargetOdometryCallback, this, ros::TransportHints().tcpNoDelay());
+@@ -180,7 +183,8 @@ namespace ego_planner
+     if( target_list_.size() < 15 )
+       return false;
+ 
+-    int bezier_flag = bezierpredict_.TrackingGeneration(5,5,target_list_);
++    int bezier_flag = bezierpredict_.TrackingGeneration(hedef_vmax_,hedef_amax_,target_list_);
++    if( bezier_flag != 0 ) ROS_WARN_THROTTLE(1.0, "[tahmin] QP basarisiz (bayrak %d)", bezier_flag);
+     if( bezier_flag == 0 )
+     {
+       // dt 0.05s, duration 2.5s
+diff --git a/src/uav_simulator/local_sensing/CMakeLists.txt b/src/uav_simulator/local_sensing/CMakeLists.txt
+index 1414433..fbbabca 100644
+--- a/src/uav_simulator/local_sensing/CMakeLists.txt
++++ b/src/uav_simulator/local_sensing/CMakeLists.txt
+@@ -6,7 +6,7 @@ ADD_COMPILE_OPTIONS(-std=c++11 )
+ ADD_COMPILE_OPTIONS(-std=c++14 )
+ 
+ #set(ENABLE_CUDA false)
+-set(ENABLE_CUDA true)
++set(ENABLE_CUDA false)
+ 
+ if(ENABLE_CUDA)
+   find_package(CUDA REQUIRED)

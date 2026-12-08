@@ -1,0 +1,37 @@
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Second map (Big City, 80 cells, not tuned): success under two denominators and paired McNemar tests. Color: significant difference from the proposed method.}\label{tab:bigcity}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\toprule
+Method & \multicolumn{2}{c}{Success} & Last 3 s & Non- & In-view & In-band & \multicolumn{2}{c}{Collision} & Small \\
+ & valid & /80 & excl. & starting & ratio & ratio & target & env. & City$^{\S}$ \\
+\midrule
+Proposed & 57/73 & 57/80 & 58/73 & 7 & 0.850 & 0.512 & 2 & 0 & 66/79 \\
+Untuned baseline & 50/70 & 50/80 & 51/70 & 10 & 0.828 & 0.681 & 8 & 0 & 58/79 \\
+ET 11 m/s & \kotu{27/80} & \kotu{27/80} & 30/80 & 0 & 0.465 & 0.376 & 0 & 0 & 27/80 \\
+ET-GT$^{\dagger}$ & 66/78 & 66/80 & 66/78 & 0 & 0.839 & 0.796 & 0 & 1 & 72/80 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Paired comparison & Denominator & $n$ & Success & Only a / & McNemar \\
+(a $\times$ b) & & & a--b & only b & $p$ \\
+\midrule
+Proposed $\times$ ET 11 m/s & valid & 73 & \iyi{57--24} & 36 / 3 & $3.6\times10^{-8}$ \\
+Proposed $\times$ ET 11 m/s & /80 & 80 & \iyi{57--27} & 36 / 6 & $2.8\times10^{-6}$ \\
+Proposed $\times$ Untuned baseline & valid & 69 & 54--49 & 10 / 5 & $0.3$ \\
+Proposed $\times$ Untuned baseline & /80 & 80 & 57--50 & 13 / 6 & $0.17$ \\
+Untuned baseline $\times$ ET 11 m/s & valid & 70 & 50--23 & 29 / 2 & $4.6\times10^{-7}$ \\
+Untuned baseline $\times$ ET 11 m/s & /80 & 80 & 50--27 & 29 / 6 & $1.2\times10^{-4}$ \\
+Proposed $\times$ ET-GT$^{\dagger}$ & valid & 71 & 55--60 & 6 / 11 & $0.33$ \\
+Proposed $\times$ ET-GT$^{\dagger}$ & /80 & 80 & 57--66 & 8 / 17 & $0.11$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize\raggedright /80: non-starting runs (no first stereo measurement arrived; only in arms that use stereo) count as failures. ET: Elastic-Tracker (same detector). $^{\S}$Result of the same routes on Small City (repeats 1--2). Only success cells are colored: when the Holm-corrected $p<0.05$ in the exact McNemar test paired with the proposed method, \kotu{red italic} means worse and \iyi{blue bold} better than the proposed method; other columns and untested rows are uncolored. In each denominator the Holm family consists of the pairs with the proposed method; in the lower panel, color shows a significant advantage of the proposed method, and the other pair is uncolored. $^{\dagger}$ET-GT: Elastic-Tracker (ground-truth target); the target position is given directly to the planner (no detector).\end{minipage}
+\end{table}
+% ev: E1215, E1260, E1305, E1347, E1350, E4132, E4133, E4134, E4136, E4138, E4139, E4143, E4144, E4146, E4148, E4192, E4193, E4194, E4196, E4198, E4199, E4203, E4204, E4206
+% ev: E4208, E4252, E4253, E4254, E4256, E4258, E4259, E4263, E4264, E4266, E4268, E4309, E4310, E4311, E4312, E4313, E4314, E4315, E4316, E4317, E4318, E4319, E4320, E4321
+% ev: E4322, E4323, E4324, E4325, E4326, E4327, E4328, E4329, E4330, E4331, E4332, E4333, E4334, E4335, E4336, E4337, E4338, E4339, E4340, E4341, E4342, E4343, E4344, E4345
+% ev: E4348, E4351, E5057, E5058, E5059, E5061, E5063, E5064, E5068, E5069, E5071, E5073, E5098, E5099, E5100, E5101, E5102, E5103, E5104, E5105, E5106, E5107, E5108, E5109

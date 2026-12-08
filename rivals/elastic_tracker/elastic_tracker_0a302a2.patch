@@ -1,0 +1,53 @@
+diff --git a/src/detection/target_ekf/src/target_ekf_node.cpp b/src/detection/target_ekf/src/target_ekf_node.cpp
+index abd258d..04f0936 100644
+--- a/src/detection/target_ekf/src/target_ekf_node.cpp
++++ b/src/detection/target_ekf/src/target_ekf_node.cpp
+@@ -15,6 +15,8 @@ ros::Publisher target_odom_pub_, yolo_odom_pub_;
+ Eigen::Matrix3d cam2body_R_;
+ Eigen::Vector3d cam2body_p_;
+ double fx_, fy_, cx_, cy_;
++// UYARLAMA (02.12.2026, rakip kurulumu): ozgunde sabit 0.7 m (insan boyu) ve 4 m/s; dron hedefi ve 5 m/s parkurlar icin parametre
++double hedef_yukseklik_ = 0.7, ekf_vmax_ = 4.0;
+ ros::Time last_update_stamp_;
+ double pitch_thr_ = 30;
+ 
+@@ -67,7 +69,7 @@ struct Ekf {
+   inline bool checkValid(const Eigen::Vector3d& z) const {
+     Eigen::MatrixXd K_tmp = Sigma * C.transpose() * (C * Sigma * C.transpose() + Rt).inverse();
+     Eigen::VectorXd x_tmp = x + K_tmp * (z - C * x);
+-    const double vmax = 4;
++    const double vmax = ekf_vmax_;
+     if (x_tmp.tail(3).norm() > vmax) {
+       return false;
+     } else {
+@@ -150,7 +152,7 @@ void update_state_callback(const object_detection_msgs::BoundingBoxesConstPtr &b
+   }
+   // calculate target odom
+   double height = ymax - ymin;
+-  double depth = 0.7 / height * fy_;
++  double depth = hedef_yukseklik_ / height * fy_;
+   double y = ((ymin + ymax) * 0.5 - cy_) * depth / fy_;
+   double x = ((xmin + xmax) * 0.5 - cx_) * depth / fx_;
+   Eigen::Vector3d p(x, y, depth);
+@@ -186,6 +188,8 @@ void odom_callback(const nav_msgs::OdometryConstPtr &odom_msg) {
+ int main(int argc, char** argv) {
+   ros::init(argc, argv, "target_ekf");
+   ros::NodeHandle nh("~");
++  nh.param("hedef_yukseklik", hedef_yukseklik_, 0.7);
++  nh.param("ekf_vmax", ekf_vmax_, 4.0);
+   last_update_stamp_ = ros::Time::now() - ros::Duration(10.0);
+ 
+   std::vector<double> tmp;
+diff --git a/src/uav_simulator/local_sensing/CMakeLists.txt b/src/uav_simulator/local_sensing/CMakeLists.txt
+index d9c2c77..0d92b13 100644
+--- a/src/uav_simulator/local_sensing/CMakeLists.txt
++++ b/src/uav_simulator/local_sensing/CMakeLists.txt
+@@ -3,7 +3,7 @@ CMAKE_MINIMUM_REQUIRED(VERSION 2.8.3)
+ SET(CMAKE_BUILD_TYPE Release) # Release, RelWithDebInfo
+ SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14")
+ # set(ENABLE_CUDA false)
+-set(ENABLE_CUDA true)
++set(ENABLE_CUDA false)   # degisiklik (02.12.2026): CUDA derleyicisiz konteyner; yazar README notu geregi CPU yolu
+ 
+ if(ENABLE_CUDA)
+   find_package(CUDA REQUIRED)

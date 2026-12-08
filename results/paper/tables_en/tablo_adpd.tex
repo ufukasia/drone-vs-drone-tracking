@@ -1,0 +1,35 @@
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Offline 3D position error on real ADPD images: with the published calibration (pre-registered) and with a background-corrected calibration (exploratory).}\label{tab:adpd}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & \multicolumn{4}{c}{RMSE [m]} \\
+\cmidrule(l){2-5}
+ & \multicolumn{2}{c}{Test (4 sequences)} & \multicolumn{2}{c}{Validation (8 sequences)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Estimator & as-is & corrected & as-is & corrected \\
+\midrule
+Stereo, raw measurement & 0.320 & 0.038 & 0.306 & 0.051 \\
+Stereo, filtered & 0.321 & 0.036 & 0.307 & 0.050 \\
+Hybrid, filtered (proposed) & 0.320 & 0.043 & 0.306 & 0.053 \\
+Mono, filtered (known size) & 0.131 & 0.131 & 0.156 & 0.156 \\
+R1 (known size, mono) & 0.121 & 0.121 & 0.136 & 0.136 \\
+R2 (unknown size, tuned)$^{\ast}$ & 0.300 & 0.300 & 0.206 & 0.206 \\
+R3 (bearing only) & 2.552 & 2.552 & 2.535 & 2.535 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+{\raggedright \textit{Detector transfer (test, 241 images)}\par}\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Detector & Targets found & AP50 & Median IoU & \\
+\midrule
+Synthetic-trained (no fine-tuning) & 0/241 & 0.000 & -- & \\
+Fine-tuned on ADPD & 241/241 & 0.996 & 0.84 & \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize\raggedright The correction affects only the stereo disparity; the monocular estimators (mono filter, R1--R3) do not change and their values are repeated. R1: Vrba and Saska, R2: Ning et al., R3: Li et al.; reimplemented from the papers' equations. $^{\ast}$R2's initial width guess, chosen on the training sequences, is close to the true width (0.2 m vs. 0.182 m). No sequence-level test was run, so the table is uncolored.\end{minipage}
+\end{table}
+% ev: E4354, E4355, E4358, E4360, E4361, E4364, E4365, E4370, E4382, E4388, E4394, E4402, E4414, E4420, E4426, E4482, E4494, E4500, E4506, E4514, E4526, E4532, E4538, E4577
+% ev: E4579, E4589, E4591, E4595, E4597

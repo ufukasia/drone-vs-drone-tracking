@@ -1,0 +1,70 @@
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Ablation: (a) perception in the untuned baseline, (b) tuning candidates, (c) reverting a single setting, (d) perception in the main configuration. Color: significant success difference from the panel reference.}\label{tab:ablasyon}
+{\raggedright \textit{(a) Perception ablation: cells paired with the untuned baseline (hybrid), repeats 1--3}\par}\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Metric & Hybrid & Stereo & $p$ & Hybrid & Mono & $p$ \\
+ & & only$^{\ast}$ & & & only & \\
+\midrule
+Success ($n = 118$; $119$) & 88 & 82 & $0.26$ & 89 & \kotu{79} & $0.013$ \\
+In-band ratio (median) & 0.869 & 0.790 & $0.039$ & 0.873 & 0.795 & $4.2\times10^{-6}$ \\
+In-view ratio (median) & 0.984 & 0.963 & $0.027$ & 0.985 & 0.975 & $0.78$ \\
+Longest out of view [s] & 0.26 & 0.84 & $0.0016$ & 0.22 & 0.21 & $0.82$ \\
+Estimation RMSE [m]$^{\P}$ & 0.233 & 0.267 & -- & 0.232 & 0.557 & -- \\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+{\raggedright \textit{(b) Tuning candidates (selection set: D4 and D7, repeats 1--2); success/valid}\par}\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Candidate & D4 zigzag & D7 turn-back \\
+\midrule
+Untuned baseline & 2/8 & 2/8 \\
+A1: both measurement gates off & 7/8 & 0/8 \\
+A2: process noise 4 & 3/8 & 0/8 \\
+A3: velocity slew limit 8 m/s$^2$ & 3/8 & 1/8 \\
+A4: reaction margin 1.2 s & 2/8 & 2/7 \\
+A5: A3 + A4 & -- & 2/8 \\
+A6: 10 m standoff for a slow target & -- & 1/8 \\
+A7: A1 + A3 + A6 (main configuration) & 5/8 & 5/8 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\addtocounter{table}{-1}\def\theHtable{\arabic{table}-devam}\caption{(continued)}\label{devam:ablasyon}
+{\raggedright \textit{(c) Reverting one main-configuration setting: held-out set, D4 + D7 + D10 (36 cells)}\par}\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\toprule
+Arm & Success & D4 & D7 & D10 & In-view & In-band & Out & RMSE & $p^{\star}$ \\
+ & & & & & & & [s] & & \\
+\midrule
+Main configuration & 24/35 & 8/12 & 8/12 & 8/11 & 0.904 & 0.277 & 2.30 & 0.654 & -- \\
+Innovation gate on & 19/36 & 4/12 & 6/12 & 9/12 & 0.840 & 0.227 & 2.42 & 0.787 & $0.11$ \\
+Mono gate on & 20/36 & 6/12 & 7/12 & 7/12 & 0.840 & 0.244 & 4.44 & 0.829 & $0.23$ \\
+Slowdown dist. default & 19/35 & 9/12 & 2/11 & 8/12 & 0.761 & 0.445 & 2.15 & 0.583 & $0.23$ \\
+Slew limit default & 21/36 & 8/12 & 3/12 & 10/12 & 0.838 & 0.190 & 2.42 & 0.798 & $0.34$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+{\raggedright \textit{(d) Perception ablation in the main configuration: repeats 1--2 (80 cells, incl. development cells)}\par}\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Arm & Success & In-view & In-band & Out & RMSE & $p^{\star}$ \\
+ & & & & [s] & & \\
+\midrule
+Main configuration (hybrid) & 66/79 & 0.983 & 0.494 & 0.42 & 0.436 & -- \\
+Stereo only & 56/77 & 0.960 & 0.481 & 0.83 & 0.431 & $0.035$ \\
+Mono only (stereo-initialized) & 67/76 & 0.979 & 0.342 & 0.63 & 1.429 & $0.58$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize\raggedright (a) Continuous metrics are paired medians (Wilcoxon signed-rank); success uses the exact McNemar test. $^{\P}$Median over cells in which both arms succeeded; not tested. Color appears only in the success cell: if the within-panel Holm-corrected $p<0.05$, \kotu{red italic} means worse; continuous metrics are uncolored. $^{\ast}$In (a), the stereo-only mode automatically raises the innovation gate to 25 and $q$ to 2, and sets the standard deviation of the angular offset process to 0.25$^\circ$ (verified in 118/118 runs); it is not a single-variable change. In (d) these settings were fixed at the main-configuration values (single-variable). (b) Because the settings were chosen on these cells, the results are not unbiased evidence; $n = 8$ per candidate and no difference is significant, so the rows only record the selection. (c), (d) In-view ratio, in-band ratio and the longest out-of-view interval (Out) are medians over valid runs; RMSE [m] is the median over successful runs. Default: the untuned-baseline value (slowdown distance, velocity slew limit); gate on: as in the untuned baseline. $^{\star}$Exact McNemar test paired with the main configuration (uncorrected). (d) The success column uses the valid-run denominator; $p$ comes from paired cells (stereo only: 64 vs. 55 in 76 cells; mono only: 63 vs. 66 in 75 cells).\end{minipage}
+\end{table}
+% ev: E1215, E1218, E1227, E1229, E1231, E1244, E3638, E3639, E3644, E3647, E3648, E3653, E3656, E3657, E3662, E3679, E3680, E3685, E3688, E3689, E3694, E3697, E3698, E3703
+% ev: E3968, E3969, E3970, E3973, E3974, E3975, E3976, E3979, E3986, E3987, E3988, E3989, E3990, E3994, E3998, E4002, E4004, E4008, E4010, E4014, E4018, E4022, E4026, E4030
+% ev: E4034, E4038, E4764, E4767, E4776, E4778, E4780, E4793, E4794, E4795, E4796, E4802, E4805, E4814, E4816, E4818, E4831, E4832, E4833, E4834, E4842, E4843, E4844, E4846
+% ev: E4849, E4858, E4860, E4862, E4875, E4876, E4877, E4878, E4886, E4887, E4888, E4890, E4893, E4902, E4904, E4906, E4919, E4920, E4921, E4922, E4930, E4931, E4932, E4934
+% ev: E4937, E4946, E4948, E4950, E4963, E4964, E4965, E4966, E4974, E4975, E4976, E4978, E4981, E4990, E4992, E4994, E5007, E5008, E5009, E5010, E5011, E5012, E5013, E5015
+% ev: E5018, E5027, E5029, E5031, E5044, E5045, E5046, E5047, E5048, E5049, E5050, E5270, E5271, E5272, E5413, E5414, E5415, E5416
